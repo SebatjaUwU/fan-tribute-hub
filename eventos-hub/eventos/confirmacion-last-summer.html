@@ -90,7 +90,7 @@
       <span class="num">1</span>
       <div>
         <h2>Revisa tu correo</h2>
-        <p>En <strong>máximo 10 minutos</strong> te llega un correo con las boletas de tu mesa, <strong>una por persona</strong>, cada una con su <strong>código QR</strong>. Reenvíale a cada amigo la suya: ese QR es su entrada.</p>
+        <p>En <strong>máximo 10 minutos</strong> te llega un correo con tus boletas, cada una con su <strong>código QR</strong>. Si compraste varias o una mesa, reenvíale a cada amigo la suya: ese QR es su entrada.</p>
         <div class="reloj" id="reloj">
           <div class="anillo"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="fondo" cx="30" cy="30" r="25"/><circle class="avance" id="avance" cx="30" cy="30" r="25"/></svg><b id="cuenta">10:00</b></div>
           <small id="relojTxt">Tiempo estimado para que llegue tu correo.</small>
@@ -117,7 +117,7 @@
         <p class="ref hidden" id="ref">Tu referencia de pago: <code id="refId"></code></p>
       </div>
     </div>
-    <div class="final hidden" id="final">¡Listo! Guarda el correo y pásale a cada uno de tu mesa su boleta. En la entrada escaneamos el QR desde el celular. <strong>Nos vemos en el Teatro Republik.</strong></div>
+    <div class="final hidden" id="final">¡Listo! Guarda el correo y, si compraste para tus amigos, pásale a cada uno su boleta. En la entrada escaneamos el QR desde el celular. <strong>Nos vemos en el Teatro Republik.</strong></div>
   </div>
 
   <div class="acts hidden" id="acts">
@@ -138,7 +138,7 @@
 
     // mensaje de WhatsApp ya escrito, con la referencia del pago
     function armarWhatsApp(extra) {
-      var t = '¡Hola! Acabo de pagar mi mesa para LAST SUMMER 2016 Bogotá' + (id ? ' (referencia Wompi ' + id + ')' : '') + '. ' + (extra || 'Tengo una duda.');
+      var t = '¡Hola! Acabo de pagar en Wompi para LAST SUMMER 2016 Bogotá' + (id ? ' (referencia Wompi ' + id + ')' : '') + '. ' + (extra || 'Tengo una duda.');
       $('wa').href = 'https://wa.me/573161088178?text=' + encodeURIComponent(t);
     }
     if (id) { $('refId').textContent = id; $('ref').classList.remove('hidden'); }
@@ -166,7 +166,7 @@
           clearInterval(reloj);
           $('relojTxt').innerHTML = '<strong>Ya pasaron los 10 minutos.</strong> Si no lo ves, revisa spam y escríbenos.';
           enfocar(2); setTimeout(function () { enfocar(3); $('p2').classList.remove('atenuado'); }, 1200);
-          armarWhatsApp('Ya pasaron 10 minutos y no me ha llegado el correo con los QR de mi mesa.');
+          armarWhatsApp('Ya pasaron 10 minutos y no me ha llegado el correo con los QR.');
         }
       }
       pintar(); reloj = setInterval(pintar, 1000);
@@ -181,12 +181,12 @@
     });
     $('nollego').addEventListener('click', function () {
       enfocar(2); $('p3').classList.remove('atenuado');
-      armarWhatsApp('No me ha llegado el correo con los QR de mi mesa.');
+      armarWhatsApp('No me ha llegado el correo con los QR.');
       $('p2').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
     titulo('¡Muchas gracias', 'por ser parte de esta fiesta!');
-    mostrarPasos('Si tu pago con Wompi quedó aprobado, las boletas de tu <strong>mesa</strong> van en camino a tu correo. Sigue estos pasos para tenerlas listas.');
+    mostrarPasos('Si tu pago con Wompi quedó aprobado, tus boletas van en camino a tu correo. Sigue estos pasos para tenerlas listas.');
   })();
 </script>
 </body>

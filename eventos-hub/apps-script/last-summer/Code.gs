@@ -18,7 +18,7 @@
  *      imagen con el diseño de su localidad, su número, su nombre y su QR,
  *      dentro del correo y adjunta para guardarla en el celular.
  *
- * MESAS PAGADAS CON WOMPI (página web): automático.
+ * MESAS Y PREVENTA 2 PAGADAS CON WOMPI (página web): automático.
  *   Menú > "Activar lector de pagos de Wompi" (una vez). Cada 5 minutos lee
  *   en Gmail los correos "Transacción APROBADA" de los links de mesas
  *   (LINKS_WOMPI), registra la mesa en la hoja, manda las boletas y te avisa.
@@ -79,10 +79,16 @@ const TIPOS = {
 // Color de cada localidad en el correo (como en el flyer de precios).
 const COLOR_TIPO = { TRB: '#FF9A3C', P1: '#FF5FBE', P2: '#A06BFF', GEN: '#3C8CFF', VIP: '#FFC84B', BKS: '#5AF05A' };
 
-// Links de pago de Wompi de la página (una mesa por pago).
+// Links de pago de Wompi de la página. mesas = cuántas mesas (VIP/BKS) o cuántas
+// boletas de pista (Preventa 2) se pagan en ese link.
 const LINKS_WOMPI = {
   '6vp9tQ': { key: 'VIP', mesas: 1 },
-  bXM1pp:   { key: 'BKS', mesas: 1 }
+  bXM1pp:   { key: 'BKS', mesas: 1 },
+  guSEZD:   { key: 'P2', mesas: 1 },
+  '1UxQEr': { key: 'P2', mesas: 2 },
+  UitSiw:   { key: 'P2', mesas: 3 },
+  SHuXt1:   { key: 'P2', mesas: 4 },
+  '6DwMBf': { key: 'P2', mesas: 5 }
 };
 
 // Fondos de las boletas (1080 x 1920). Se prueba la página y, si aún no está

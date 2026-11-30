@@ -45,7 +45,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "location": { "@type": "Place", "name": "Teatro Republik", "address": { "@type": "PostalAddress", "streetAddress": "Cra. 14A #83-49", "addressLocality": "Bogotá", "addressCountry": "CO" } },
   "organizer": { "@type": "Organization", "name": "Fan Tribute", "url": "https://fantributeco.netlify.app/" },
   "offers": [
-    { "@type": "Offer", "name": "Preventa 1 (incluye $20.000 de consumo)", "price": "35000", "priceCurrency": "COP", "availability": "https://schema.org/LimitedAvailability", "url": "https://wa.me/573161088178" },
+    { "@type": "Offer", "name": "Preventa 2 (incluye $20.000 de consumo)", "price": "40000", "priceCurrency": "COP", "availability": "https://schema.org/LimitedAvailability", "url": "https://checkout.wompi.co/l/guSEZD" },
     { "@type": "Offer", "name": "Mesa VIP (5 o 6 personas)", "price": "350000", "priceCurrency": "COP", "url": "https://checkout.wompi.co/l/6vp9tQ" },
     { "@type": "Offer", "name": "Mesa Backstage (5 o 6 personas)", "price": "400000", "priceCurrency": "COP", "url": "https://checkout.wompi.co/l/bXM1pp" }
   ]
@@ -128,6 +128,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .price.is-on .p-val{ color:#1F4FE0; }
   .price small{ grid-column:1 / -1; margin-top:3px; font-size:15.5px; color:#3B3346; }
   .price small em{ font-style:normal; margin-left:6px; padding:2px 7px 1px; background:#1F4FE0; color:var(--paper); font-family:'Bebas Neue',sans-serif; font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .price.is-off .p-val{ text-decoration:line-through; }
+  .price small em.off{ background:#7A7183; }
+  .cant{ margin-top:18px; }
+  .cant > .mono{ font-size:13px; color:#3B3346; }
+  .cant-opts{ display:flex; gap:8px; margin-top:8px; }
+  .cant-opts button{ flex:1; min-width:0; height:44px; border:1.5px solid #17121F; background:transparent; color:#17121F; font-family:'Bebas Neue',sans-serif; font-size:22px; line-height:1; cursor:pointer; touch-action:manipulation; }
+  .cant-opts button[aria-pressed="true"]{ background:#1F4FE0; border-color:#1F4FE0; color:var(--paper); }
+  .cant-total{ margin-top:10px; font-size:15.5px; color:#3B3346; }
+  .cant-total strong{ color:#17121F; }
+  .stub .btn.pagar{ display:block; text-align:center; }
+  .alt-wa{ display:block; margin-top:14px; font-size:14.5px; color:#3B3346; }
   .stub .btn{ margin-top:20px; background:#17121F; color:var(--paper); box-shadow:5px 5px 0 var(--orange); font-size:21px; }
   .stub-side{ display:flex; align-items:flex-start; justify-content:center; padding:24px 0 90px; }
   .stub-side .mono{ writing-mode:vertical-rl; font-size:13px; letter-spacing:.3em; }
@@ -370,18 +381,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <span class="mono boletas-label">Boletas de pista</span>
       <h2 class="boletas-title">La pista<span>todas con $20.000 de consumo</span></h2>
       <p>Acceso a la pista del <strong>1er piso</strong> y a la del <strong>3er piso</strong>. Cada boleta incluye <strong>$20.000 de consumo</strong>.</p>
-      <p>Cuando se acaba una etapa sube el precio. Se compran por <strong>WhatsApp</strong>.</p>
+      <p>Cuando se acaba una etapa sube el precio. Ya va la <strong>Preventa 2</strong>: elige cuántas boletas y paga con <strong>Wompi</strong> (tarjeta, PSE, Nequi o Bancolombia). Te llegan al correo con su QR.</p>
     </div>
     <div class="stub reveal">
       <div class="stub-main">
         <div class="mono">Sáb 19 dic · Teatro Republik · Bogotá</div>
         <div class="stub-title">Last Summer 2016<span>Pista</span></div>
         <ul class="prices">
-          <li class="price is-on"><span class="p-name">Preventa 1</span><span class="p-val">$35.000</span><small>Incluye $20.000 de consumo <em>Disponible</em></small></li>
-          <li class="price"><span class="p-name">Preventa 2</span><span class="p-val">$40.000</span><small>Incluye $20.000 de consumo <em class="soon">Próximamente</em></small></li>
-          <li class="price"><span class="p-name">General</span><span class="p-val">$45.000</span><small>Incluye $20.000 de consumo <em class="soon">Hasta agotar</em></small></li>
+          <li class="price is-off"><span class="p-name">Preventa 1</span><span class="p-val">$35.000</span><small>Incluye $20.000 de consumo <em class="off">Agotada</em></small></li>
+          <li class="price is-on"><span class="p-name">Preventa 2</span><span class="p-val">$40.000</span><small>Incluye $20.000 de consumo <em>Disponible</em></small></li>
+          <li class="price"><span class="p-name">General</span><span class="p-val">$45.000</span><small>Incluye $20.000 de consumo <em class="soon">Próximamente</em></small></li>
         </ul>
-        <a class="btn" href="https://wa.me/573161088178?text=%C2%A1Hola%21%20Quiero%20mi%20boleta%20de%20pista%20para%20LAST%20SUMMER%202016%20en%20el%20Teatro%20Republik%20%2819%20de%20diciembre%29.%20%C2%BFC%C3%B3mo%20pago%3F" target="_blank" rel="noopener" data-track="lsbog_pista_whatsapp">Comprar por WhatsApp</a>
+        <div class="cant" id="cant">
+          <span class="mono">¿Cuántas boletas?</span>
+          <div class="cant-opts" role="group" aria-label="Cantidad de boletas">
+            <button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="2" aria-pressed="false">2</button><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" data-n="4" aria-pressed="false">4</button><button type="button" data-n="5" aria-pressed="false">5</button>
+          </div>
+          <p class="cant-total" id="cantTotal" aria-live="polite">1 boleta de Preventa 2: <strong>$40.000</strong></p>
+        </div>
+        <a class="btn pagar" id="pagarPista" href="https://checkout.wompi.co/l/guSEZD" target="_blank" rel="noopener" data-track="lsbog_pista_wompi">Pagar $40.000 con Wompi</a>
+        <a class="alt-wa" href="https://wa.me/573161088178?text=%C2%A1Hola%21%20Quiero%20mi%20boleta%20de%20pista%20para%20LAST%20SUMMER%202016%20en%20el%20Teatro%20Republik%20%2819%20de%20diciembre%29.%20%C2%BFC%C3%B3mo%20pago%3F" target="_blank" rel="noopener" data-track="lsbog_pista_whatsapp">¿Más de 5 o prefieres pagar por transferencia? Escríbenos por WhatsApp</a>
       </div>
       <div class="stub-side"><span class="mono">Admit one · +18</span></div>
       <div class="barcode" aria-hidden="true"></div>
@@ -461,7 +480,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </details>
     <details class="q reveal">
       <summary><span>¿Cuánto vale la boleta de pista?</span><b aria-hidden="true">+</b></summary>
-      <p>Preventa 1 <strong>$35.000</strong>, Preventa 2 <strong>$40.000</strong> y General <strong>$45.000</strong>. Todas incluyen <strong>$20.000 de consumo</strong>. Se compran por <a href="https://wa.me/573161088178?text=%C2%A1Hola%21%20Quiero%20mi%20boleta%20de%20pista%20para%20LAST%20SUMMER%202016%20en%20el%20Teatro%20Republik%20%2819%20de%20diciembre%29.%20%C2%BFC%C3%B3mo%20pago%3F" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      <p>Preventa 1 <strong>$35.000</strong>, Preventa 2 <strong>$40.000</strong> y General <strong>$45.000</strong>. Todas incluyen <strong>$20.000 de consumo</strong>. La Preventa 1 ya se agotó; la <strong>Preventa 2</strong> se paga en la <a href="#boletas">página con Wompi</a> (hasta 5 boletas por pago) o por <a href="https://wa.me/573161088178?text=%C2%A1Hola%21%20Quiero%20mi%20boleta%20de%20pista%20para%20LAST%20SUMMER%202016%20en%20el%20Teatro%20Republik%20%2819%20de%20diciembre%29.%20%C2%BFC%C3%B3mo%20pago%3F" target="_blank" rel="noopener">WhatsApp</a>.</p>
     </details>
     <details class="q reveal">
       <summary><span>¿Cómo compro una mesa?</span><b aria-hidden="true">+</b></summary>
@@ -596,7 +615,7 @@ var DESC = { back: 'Junto a la cabina del DJ · mesa para 5 o 6 personas', vip: 
         g = el('g', {}, svg);
         r.fill = C.blue; r['fill-opacity'] = 0.85; el('rect', r, g);
         label(g, x, y, w, h, o.label || id, o.sub, { big: o.big, vertical: o.vertical });
-        hover(g, 'Pista general', 'Boleta de pista desde $35.000 · se compra por WhatsApp');
+        hover(g, 'Pista general', 'Boleta de pista Preventa 2 $40.000 · se paga con Wompi');
         g.style.cursor = 'pointer';
         g.addEventListener('click', function () { document.getElementById('boletas').scrollIntoView({ behavior: 'smooth' }); });
       } else if (type === 'void') {
@@ -735,6 +754,22 @@ var DESC = { back: 'Junto a la cabina del DJ · mesa para 5 o 6 personas', vip: 
     window.dataLayer.push({ event: 'cta_click', cta_label: label });
     if (typeof gtag === 'function') { gtag('event', 'cta_click', { event_category: 'engagement', event_label: label }); }
   }
+  // Pista · Preventa 2: un link de Wompi por cantidad
+  (function () {
+    var LINKS = { 1: 'guSEZD', 2: '1UxQEr', 3: 'UitSiw', 4: 'SHuXt1', 5: '6DwMBf' }, PRECIO = 40000;
+    var pagar = document.getElementById('pagarPista'), total = document.getElementById('cantTotal');
+    if (!pagar) return;
+    var fmt = function (n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    document.querySelectorAll('.cant-opts button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = +b.getAttribute('data-n');
+        document.querySelectorAll('.cant-opts button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        pagar.href = 'https://checkout.wompi.co/l/' + LINKS[n];
+        pagar.textContent = 'Pagar ' + fmt(PRECIO * n) + ' con Wompi';
+        total.innerHTML = n + (n === 1 ? ' boleta' : ' boletas') + ' de Preventa 2: <strong>' + fmt(PRECIO * n) + '</strong>';
+      });
+    });
+  })();
   document.querySelectorAll('[data-track]').forEach(function (el) {
     el.addEventListener('click', function () { trackEvent(el.getAttribute('data-track')); });
   });
