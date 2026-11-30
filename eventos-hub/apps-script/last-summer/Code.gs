@@ -180,7 +180,7 @@ function enviarQRPendientes() {
         ];
         let r;
         if (q === 0) { r = i + 1; sh.getRange(r, 1, 1, 12).setValues([fila]); }
-        else { sh.appendRow(fila.concat([false, false])); r = sh.getLastRow(); }   // boletas extra de la mesa, al final
+        else { r = filaLibre_(sh); sh.getRange(r, 1, 1, 14).setValues([fila.concat([false, false])]); }   // boletas extra de la mesa, en la siguiente fila vacía
         grupos[g].filas.push(r); grupos[g].ids.push(id); grupos[g].nums.push(numero);
       }
     }
@@ -328,9 +328,10 @@ function registrarPagoWompi_(info, p) {
     const total = info.mesas * (t.mesa ? QR_POR_MESA : 1);
     for (let q = 0; q < total; q++) {
       const numero = ++max, id = codigoBoleta_(info.key, numero, nombre, email);
-      sh.appendRow([new Date(), EVENTO, t.tipo, numero, id, tx, p.referencia, nombre, email, p.telefono,
-        q === 0 ? (p.monto || t.precio * info.mesas) : 0, 'APPROVED', false, false]);
-      filas.push(sh.getLastRow()); ids.push(id); nums.push(numero);
+      const r = filaLibre_(sh);
+      sh.getRange(r, 1, 1, 14).setValues([[new Date(), EVENTO, t.tipo, numero, id, tx, p.referencia, nombre, email, p.telefono,
+        q === 0 ? (p.monto || t.precio * info.mesas) : 0, 'APPROVED', false, false]]);
+      filas.push(r); ids.push(id); nums.push(numero);
     }
     SpreadsheetApp.flush();
   } finally {
@@ -656,6 +657,20 @@ function hoja_() {
     sh.setFrozenRows(1);
   }
   return sh;
+}
+
+/**
+ * Primera fila vacía después de la última venta. No usa appendRow ni getLastRow
+ * porque las casillas preparadas hasta la fila 1000 cuentan como datos y las
+ * ventas quedaban al final de la hoja.
+ */
+function filaLibre_(sh) {
+  const n = sh.getMaxRows();
+  const v = sh.getRange(1, 1, n, 9).getValues();
+  let ultima = 1;
+  for (let i = 1; i < n; i++) if (v[i][2] || v[i][4] || v[i][7] || v[i][8]) ultima = i + 1;
+  if (ultima >= n) sh.insertRowsAfter(n, 50);
+  return ultima + 1;
 }
 
 function limpiar_(v, max) { return String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max); }
