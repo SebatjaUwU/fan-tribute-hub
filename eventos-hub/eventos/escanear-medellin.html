@@ -95,10 +95,35 @@
   }
 
   .hidden{ display:none !important; }
+
+  /* Tipo de boleta grande, para mandar a la persona a su zona */
+  #resultTipo{ display:none; margin-top:6px; padding:6px 16px 5px; border-radius:999px; font-family:'Unbounded',sans-serif; font-weight:900; font-size:20px; letter-spacing:.06em; color:#07060B; }
+  #resultTipo.show{ display:inline-block; }
+  #resultBanner{ min-height:120px; }
+  #resultStatus{ font-size:20px; }
+  #resultDetail{ font-size:17px; font-weight:600; }
+
+  /* Destello de pantalla completa: verde entra, amarillo ya entró, rojo no entra */
+  #flash{ position:fixed; inset:0; pointer-events:none; opacity:0; transition:opacity .5s; z-index:50; }
+  #flash.ok{ background:var(--ok); } #flash.warn{ background:var(--warn); } #flash.bad{ background:var(--bad); }
+  #flash.on{ opacity:.55; transition:none; }
+
+  /* Buscar a quien llega sin QR */
+  #buscar{ width:100%; max-width:420px; margin-top:16px; }
+  #buscar summary{ cursor:pointer; font-size:13px; color:var(--cream-dim); text-align:center; padding:8px; list-style:none; }
+  #buscar summary::-webkit-details-marker{ display:none; }
+  #q{ width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:rgba(247,241,228,0.05); color:var(--cream); font-size:16px; font-family:inherit; }
+  #q:focus{ outline:none; border-color:var(--ok); }
+  #resultados{ list-style:none; margin-top:8px; display:grid; gap:6px; }
+  #resultados button{ width:100%; text-align:left; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:rgba(247,241,228,0.04); color:var(--cream); font:inherit; font-size:14px; cursor:pointer; }
+  #resultados button small{ display:block; font-size:11px; color:var(--cream-dim); font-family:'JetBrains Mono',monospace; margin-top:2px; }
+  #resultados button:disabled{ opacity:.45; cursor:default; }
+  #resultados .vacio{ font-size:13px; color:var(--cream-dim); text-align:center; padding:6px; }
 </style>
 </head>
 <body>
 
+<div id="flash"></div>
 <header>
   <h1>Escanear entradas</h1>
   <p>Fan Tribute · Punto de acceso</p>
@@ -115,9 +140,15 @@
   <div id="resultBanner">
     <div id="resultStatus">Apunta la cámara al QR de la entrada</div>
     <div id="resultDetail"></div>
+    <div id="resultTipo"></div>
     <div id="resultSub"></div>
   </div>
-  <div id="counter">0 escaneados en esta sesión</div>
+  <div id="counter">0 escaneados en este celular</div>
+  <details id="buscar">
+    <summary>¿Llegó sin el QR? Buscar por nombre, correo o teléfono</summary>
+    <input id="q" type="search" placeholder="Ej: juan parra, 3107…, @gmail" autocomplete="off" enterkeyhint="search">
+    <ul id="resultados"></ul>
+  </details>
   <button class="btn btn-ghost" id="changePinBtn">Cambiar PIN</button>
 </div>
 
@@ -138,6 +169,40 @@
     var detailEl = document.getElementById('resultDetail');
     var subEl = document.getElementById('resultSub');
     var counterEl = document.getElementById('counter');
+    var tipoEl = document.getElementById('resultTipo');
+    var flashEl = document.getElementById('flash');
+    var COLOR = { P1: '#19E3FF', P2: '#4C7BFF', GEN: '#8B3DFF', VIP: '#A45BFF', BKS: '#D9B26B' };
+    var ZONA = { P1: 'PISTA', P2: 'PISTA', GEN: 'PISTA', VIP: 'VIP', BKS: 'BACKSTAGE' };
+    var audio = null;
+
+    // Sonido corto (agudo = entra, grave = no entra) y vibración, para la discoteca.
+    function avisar(kind) {
+      try {
+        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+        var notas = kind === 'ok' ? [880, 1320] : kind === 'warn' ? [520, 520] : [220, 160];
+        notas.forEach(function (f, i) {
+          var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.14;
+          o.frequency.value = f; o.type = kind === 'ok' ? 'sine' : 'square';
+          g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+          o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.14);
+        });
+      } catch (e) {}
+      if (navigator.vibrate) navigator.vibrate(kind === 'ok' ? 120 : [200, 80, 200, 80, 200]);
+      flashEl.className = kind + ' on';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { flashEl.className = kind; }); });
+    }
+
+    function mostrarTipo(key) {
+      if (!key) { tipoEl.className = ''; return; }
+      tipoEl.textContent = ZONA[key] || key;
+      tipoEl.style.background = COLOR[key] || '#F7F1E4';
+      tipoEl.className = 'show';
+    }
+
+    function api(payload) {
+      payload.pin = sessionStorage.getItem(PIN_KEY) || '';
+      return fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) }).then(function (r) { return r.json(); });
+    }
 
     function showScanner() {
       pinScreen.classList.add('hidden');
@@ -147,6 +212,7 @@
 
     document.getElementById('pinContinueBtn').addEventListener('click', function () {
       sessionStorage.setItem(PIN_KEY, pinInput.value.trim());
+      try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}  // iPhone: el sonido se habilita con un toque
       showScanner();
     });
 
@@ -163,6 +229,7 @@
       statusEl.textContent = status;
       detailEl.textContent = detail || '';
       subEl.textContent = sub || '';
+      mostrarTipo(null);
     }
 
     function startScanner() {
@@ -187,19 +254,12 @@
     function validarTicket(ticketId) {
       setBanner('', 'Verificando…', ticketId, '');
 
-      fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          action: 'scan',
-          ticketId: ticketId,
-          pin: sessionStorage.getItem(PIN_KEY) || ''
-        })
-      })
-        .then(function (res) { return res.json(); })
+      api({ action: 'scan', ticketId: ticketId })
         .then(function (data) { mostrarResultado(ticketId, data); })
         .catch(function () {
-          setBanner('bad', 'Error de conexión', ticketId, 'Reintenta en unos segundos');
-          reanudar();
+          setBanner('bad', 'Sin conexión', ticketId, 'No dejes pasar todavía: vuelve a escanear en unos segundos');
+          avisar('bad');
+          reanudar(3000);
         });
     }
 
@@ -209,35 +269,76 @@
           setBanner('bad', 'PIN incorrecto', '', 'Toca "Cambiar PIN" para corregirlo');
         } else if (data.status === 'pin_sin_configurar') {
           setBanner('bad', 'Falta el PIN', '', 'Configura STAFF_PIN en el Apps Script de Medellín');
+        } else if (data.status === 'ocupado') {
+          setBanner('warn', 'Reintenta', ticketId, 'Había otro escaneo al mismo tiempo');
         } else {
           setBanner('bad', 'Error', ticketId, data.status || '');
         }
-        reanudar();
+        avisar('bad');
+        reanudar(3000);
         return;
       }
 
+      var kind = 'bad';
       if (data.status === 'no_encontrado') {
-        setBanner('bad', 'Código no encontrado', data.ticketId, 'No existe en el Repositorio QR');
+        setBanner('bad', '✕ Código no encontrado', data.ticketId, 'No es una boleta de este evento. Busca su nombre abajo.');
       } else if (data.status === 'ya_escaneado') {
         var fecha = data.fechaEscaneo ? new Date(data.fechaEscaneo).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }) : '';
-        setBanner('warn', 'Ya escaneado', (data.nombre || '') + ' · ' + (data.tipo || '') + ' #' + (data.numero || ''), fecha ? 'Primer ingreso a las ' + fecha : '');
+        setBanner('warn', '⚠ Ya entró', (data.nombre || '') + ' · ' + (data.tipo || '') + ' #' + (data.numero || ''), fecha ? 'Este QR ya se usó a las ' + fecha : '');
+        kind = 'warn';
       } else if (data.status === 'anulada') {
-        setBanner('bad', 'Entrada anulada', (data.nombre || '') + ' · ' + (data.tipo || ''), data.ticketId);
+        setBanner('bad', '✕ Boleta anulada', (data.nombre || '') + ' · ' + (data.tipo || ''), data.ticketId);
       } else if (data.status === 'valido') {
         scanCount++;
-        counterEl.textContent = scanCount + ' escaneados en esta sesión';
-        setBanner('ok', '✓ Entrada válida', (data.nombre || '') + ' · ' + (data.tipo || '') + ' #' + (data.numero || ''), data.ticketId);
+        counterEl.textContent = scanCount + ' escaneados en este celular';
+        setBanner('ok', '✓ Puede entrar', (data.nombre || '') + ' · ' + (data.tipo || '') + ' #' + (data.numero || ''), data.ticketId + ' · revisa que el nombre coincida con la cédula');
+        mostrarTipo(data.key);
+        kind = 'ok';
       }
-
-      reanudar();
+      if (data.total) counterEl.textContent = scanCount + ' escaneados en este celular · ' + data.dentro + ' de ' + data.total + ' adentro';
+      avisar(kind);
+      reanudar(kind === 'ok' ? 1800 : 3000);
     }
 
-    function reanudar() {
+    function reanudar(ms) {
       setTimeout(function () {
         busy = false;
-        if (html5QrCode) { html5QrCode.resume(); }
-      }, 1800);
+        try { if (html5QrCode) html5QrCode.resume(); } catch (e) {}
+      }, ms || 1800);
     }
+
+    // ---- Buscar a quien llega sin QR
+    var q = document.getElementById('q'), lista = document.getElementById('resultados'), espera = null;
+    q.addEventListener('input', function () {
+      clearTimeout(espera);
+      var texto = q.value.trim();
+      if (texto.length < 3) { lista.innerHTML = ''; return; }
+      espera = setTimeout(function () {
+        lista.innerHTML = '<li class="vacio">Buscando…</li>';
+        api({ action: 'buscar', q: texto }).then(function (d) {
+          if (q.value.trim() !== texto) return;
+          lista.innerHTML = '';
+          if (!d.ok) { lista.innerHTML = '<li class="vacio">' + (d.status === 'pin_invalido' ? 'PIN incorrecto' : 'Error: ' + (d.status || '')) + '</li>'; return; }
+          if (!d.resultados.length) { lista.innerHTML = '<li class="vacio">No hay boletas con ese dato</li>'; return; }
+          d.resultados.forEach(function (r) {
+            var li = document.createElement('li'), b = document.createElement('button'), sm = document.createElement('small');
+            b.textContent = r.nombre + ' · ' + r.tipo + (r.anulada ? ' · ANULADA' : r.escaneado ? ' · ya entró' : '');
+            sm.textContent = r.ticketId;
+            b.appendChild(sm);
+            b.disabled = r.anulada;
+            b.addEventListener('click', function () {
+              if (busy) return;
+              busy = true;
+              try { if (html5QrCode) html5QrCode.pause(true); } catch (e) {}
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              validarTicket(r.ticketId);
+              q.value = ''; lista.innerHTML = '';
+            });
+            li.appendChild(b); lista.appendChild(li);
+          });
+        }).catch(function () { lista.innerHTML = '<li class="vacio">Sin conexión, reintenta</li>'; });
+      }, 450);
+    });
   })();
 </script>
 

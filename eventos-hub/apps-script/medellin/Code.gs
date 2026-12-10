@@ -117,6 +117,7 @@ function doPost(e) {
       case 'confirmar': return json_(confirmarPago_(body));
       case 'manual':    return json_(ventaManual_(body));
       case 'scan':      return json_(escanear_(body));
+      case 'buscar':    return json_(buscarEntrada_(body));
       default:          return json_({ ok: false, status: 'accion_desconocida' });
     }
   } catch (err) {
@@ -898,21 +899,68 @@ function fila_(k, v) {
 function escanear_(b) {
   const error = pinInvalido_(b.pin);
   if (error) return error;
-  const id = String(b.ticketId || '').trim().toUpperCase();
+  // El QR trae solo el código; si algún lector lo lee como link, se queda con lo que va después de "c=".
+  let id = String(b.ticketId || '').trim();
+  const m = id.match(/[?&]c=([^&]+)/); if (m) id = decodeURIComponent(m[1]);
+  id = id.toUpperCase();
   if (!id) return { ok: false, status: 'sin_codigo' };
-  const sh = hoja_();
-  const data = sh.getDataRange().getValues();
-  for (let i = 1; i < data.length; i++) {
-    if (String(data[i][4]).toUpperCase() !== id) continue;
-    const base = { ok: true, ticketId: id, tipo: data[i][2], numero: data[i][3], nombre: data[i][7] };
-    if (String(data[i][11]).toUpperCase() === 'ANULADA') return Object.assign(base, { status: 'anulada' });
-    if (data[i][13] === true) {
-      return Object.assign(base, { status: 'ya_escaneado', fechaEscaneo: data[i][14] ? new Date(data[i][14]).toISOString() : '' });
+  // Bloqueo: si dos porteros escanean el mismo QR a la vez, solo uno ve "válida".
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return { ok: false, status: 'ocupado' };
+  try {
+    const sh = hoja_();
+    const data = sh.getDataRange().getValues();
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][4]).toUpperCase() !== id) continue;
+      const base = { ok: true, ticketId: id, tipo: data[i][2], key: keyDeTipo_(data[i][2]), numero: data[i][3], nombre: data[i][7] };
+      if (String(data[i][11]).toUpperCase() === 'ANULADA') return Object.assign(base, { status: 'anulada' });
+      if (data[i][13] === true) {
+        return Object.assign(base, aforo_(data), { status: 'ya_escaneado', fechaEscaneo: data[i][14] ? new Date(data[i][14]).toISOString() : '' });
+      }
+      sh.getRange(i + 1, 14, 1, 2).setValues([[true, new Date()]]);
+      data[i][13] = true;
+      return Object.assign(base, aforo_(data), { status: 'valido' });
     }
-    sh.getRange(i + 1, 14, 1, 2).setValues([[true, new Date()]]);
-    return Object.assign(base, { status: 'valido' });
+    return { ok: true, status: 'no_encontrado', ticketId: id };
+  } finally {
+    lock.releaseLock();
   }
-  return { ok: true, status: 'no_encontrado', ticketId: id };
+}
+
+/** Cuántos han entrado y cuántas boletas válidas hay (sin anuladas). */
+function aforo_(data) {
+  let dentro = 0, total = 0;
+  for (let i = 1; i < data.length; i++) {
+    if (!data[i][4] || String(data[i][11]).toUpperCase() === 'ANULADA') continue;
+    total++;
+    if (data[i][13] === true) dentro++;
+  }
+  return { dentro: dentro, total: total };
+}
+
+/**
+ * Para quien llega sin el QR: busca por nombre, correo, teléfono o código.
+ * Devuelve hasta 8 coincidencias; el portero toca una y se valida igual que un QR.
+ */
+function buscarEntrada_(b) {
+  const error = pinInvalido_(b.pin);
+  if (error) return error;
+  const norm = function (v) { return String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); };
+  const q = norm(b.q);
+  if (q.length < 3) return { ok: true, status: 'muy_corto', resultados: [] };
+  const palabras = q.split(/\s+/);
+  const data = hoja_().getDataRange().getValues();
+  const res = [];
+  for (let i = 1; i < data.length && res.length < 8; i++) {
+    if (!data[i][4]) continue;
+    const texto = norm([data[i][4], data[i][7], data[i][8], data[i][9]].join(' '));
+    if (!palabras.every(function (w) { return texto.indexOf(w) >= 0; })) continue;
+    res.push({
+      ticketId: String(data[i][4]), nombre: data[i][7], tipo: data[i][2], key: keyDeTipo_(data[i][2]),
+      anulada: String(data[i][11]).toUpperCase() === 'ANULADA', escaneado: data[i][13] === true
+    });
+  }
+  return { ok: true, status: 'ok', resultados: res };
 }
 
 // ---------------------------------------------------------------- utilidades
