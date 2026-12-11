@@ -384,7 +384,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </li>
       <li class="pm-row reveal is-on" data-key="GEN" style="--c:#8B3DFF">
         <span class="pm-n">03</span>
-        <div class="pm-info"><b>General</b><em class="pm-tag">Disponible</em><small>A pie · Hasta agotar · $15K en consumo</small><span class="pm-left"></span></div>
+        <div class="pm-info"><b>General</b><em class="pm-tag">Últimas</em><small>A pie · Hasta agotar · $15K en consumo</small><span class="pm-left">Quedan muy pocas</span></div>
         <div class="pm-price">$45.000<small>COP</small></div>
         <div class="pm-act"><span class="qty" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Menos">−</button><output>1</output><button type="button" data-q="1" aria-label="Más">+</button></span><a class="pm-btn pm-pay" data-links="G5fRiL 9fwm3O Yw2VdD xqEbx9 8nBinI" href="https://checkout.wompi.co/l/G5fRiL" target="_blank" rel="noopener" data-track="eosmde_gen_wompi">Pagar con Wompi</a></div>
         <p class="pm-msg" role="status"></p>
@@ -398,7 +398,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </li>
       <li class="pm-row pm-row--gold reveal" data-key="BKS" style="--c:#7A3BE0">
         <span class="pm-n">05</span>
-        <div class="pm-info"><b>Backstage</b><em class="pm-tag">Experiencia</em><small>A pie · Junto al DJ · $20K en consumo + shot de bienvenida</small><span class="pm-left"></span></div>
+        <div class="pm-info"><b>Backstage</b><em class="pm-tag">Últimas</em><small>A pie · Junto al DJ · $20K en consumo + shot de bienvenida</small><span class="pm-left">Quedan muy pocas</span></div>
         <div class="pm-price">$95.000<small>COP</small></div>
         <div class="pm-act"><span class="qty" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Menos">−</button><output>1</output><button type="button" data-q="1" aria-label="Más">+</button></span><a class="pm-btn pm-pay" data-links="8EDAxF hfFUoF pv9Uxf BtXI7L" href="https://checkout.wompi.co/l/8EDAxF" target="_blank" rel="noopener" data-track="eosmde_bks_wompi">Pagar con Wompi</a></div>
         <p class="pm-msg" role="status"></p>
@@ -524,6 +524,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     document.querySelectorAll('.pm-row').forEach(function (r) { rows[r.dataset.key] = r; });
     var ORDEN = ['P1', 'P2', 'GEN'], TAG_LATER = { P2: 'Siguiente', GEN: 'Al agotar preventa' };
     var SIEMPRE = { P2: true }; // se puede pagar en línea aunque Preventa 1 siga abierta
+    var POCAS = { GEN: true, BKS: true }; // últimas boletas: etiqueta "Últimas" y aviso "Quedan muy pocas"
 
     function setTag(r, t) { r.querySelector('.pm-tag').textContent = t; }
     function etapa(actual) {
@@ -531,7 +532,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       ORDEN.forEach(function (k, i) {
         var r = rows[k]; r.classList.remove('is-on', 'is-later', 'is-gone');
         if (i < pos) { r.classList.add('is-gone'); setTag(r, 'Agotado'); }
-        else if (i === pos) { r.classList.add('is-on'); setTag(r, 'Disponible'); }
+        else if (i === pos) { r.classList.add('is-on'); setTag(r, POCAS[k] ? 'Últimas' : 'Disponible'); }
         else if (SIEMPRE[k]) { r.classList.add('is-on'); setTag(r, 'Disponible'); }
         else { r.classList.add('is-later'); setTag(r, TAG_LATER[k]); }
       });
@@ -571,7 +572,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             r.classList.add('is-gone'); r.classList.remove('is-on'); setTag(r, 'Agotado'); left.textContent = '';
           } else if (t.disponibles != null) {
             r.dataset.left = t.disponibles;
-            left.textContent = t.disponibles <= 15 ? (t.disponibles === 1 ? '¡Queda 1!' : 'Quedan ' + t.disponibles) : '';
+            left.textContent = t.disponibles <= 15 ? (t.disponibles === 1 ? '¡Queda 1!' : 'Quedan ' + t.disponibles) : (POCAS[k] ? 'Quedan muy pocas' : '');
             if (r._poner) r._poner();
           }
         });
