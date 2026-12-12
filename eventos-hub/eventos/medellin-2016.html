@@ -53,7 +53,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "offers": [
     { "@type": "Offer", "name": "Preventa 1 (General, $15.000 en consumo)", "price": "35000", "priceCurrency": "COP", "availability": "https://schema.org/SoldOut", "url": "https://wa.me/573161088178" },
     { "@type": "Offer", "name": "Preventa 2 (General, $15.000 en consumo)", "price": "40000", "priceCurrency": "COP", "availability": "https://schema.org/SoldOut", "url": "https://checkout.wompi.co/l/uIBaAU" },
-    { "@type": "Offer", "name": "General ($15.000 en consumo)", "price": "45000", "priceCurrency": "COP", "availability": "https://schema.org/InStock", "url": "https://checkout.wompi.co/l/G5fRiL" },
+    { "@type": "Offer", "name": "General ($15.000 en consumo)", "price": "45000", "priceCurrency": "COP", "availability": "https://schema.org/SoldOut", "url": "https://checkout.wompi.co/l/G5fRiL" },
     { "@type": "Offer", "name": "VIP (tarima VIP, $20.000 en consumo + shot de bienvenida)", "price": "85000", "priceCurrency": "COP", "availability": "https://schema.org/LimitedAvailability", "url": "https://checkout.wompi.co/l/kj5Nkr" },
     { "@type": "Offer", "name": "Backstage (junto al DJ, $20.000 en consumo + shot de bienvenida)", "price": "95000", "priceCurrency": "COP", "availability": "https://schema.org/LimitedAvailability", "url": "https://checkout.wompi.co/l/8EDAxF" }
   ]
@@ -185,6 +185,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .qty output{ min-width:30px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:24px; }
   .pm-row.is-later .pm-act, .pm-row.is-gone .pm-act{ display:none; }
   .pm-row.is-gone{ opacity:.5; }
+  .pm-taquilla{ list-style:none; margin:-4px 0 14px; padding:14px 18px; border:1.5px dashed #FFB627; color:var(--cream); font-size:15px; line-height:1.5; }
+  .pm-taquilla b{ display:block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#FFB627; margin-bottom:4px; }
+  .pm-taquilla strong{ color:#FFB627; }
   .pm-row.is-gone .pm-price{ text-decoration:line-through; text-decoration-thickness:2px; }
   .pm-row.is-gone .pm-tag{ border-color:var(--cream-dim); color:var(--cream-dim); background:transparent; }
   .pm-row--gold{ background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .16 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); color:#17121F; border-color:transparent; }
@@ -382,12 +385,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="pm-act"><span class="qty" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Menos">−</button><output>1</output><button type="button" data-q="1" aria-label="Más">+</button></span><a class="pm-btn pm-pay" data-links="uIBaAU EwJjdk uo5HvV uXST6w aRnpk2" href="https://checkout.wompi.co/l/uIBaAU" target="_blank" rel="noopener" data-track="eosmde_p2_wompi">Pagar con Wompi</a></div>
         <p class="pm-msg" role="status"></p>
       </li>
-      <li class="pm-row reveal is-on" data-key="GEN" style="--c:#8B3DFF">
+      <li class="pm-row reveal is-gone" data-key="GEN" style="--c:#8B3DFF">
         <span class="pm-n">03</span>
-        <div class="pm-info"><b>General</b><em class="pm-tag">Últimas</em><small>A pie · Hasta agotar · $15K en consumo</small><span class="pm-left">Quedan muy pocas</span></div>
+        <div class="pm-info"><b>General</b><em class="pm-tag">Sold out</em><small>Agotada en línea · $15K en consumo</small><span class="pm-left"></span></div>
         <div class="pm-price">$45.000<small>COP</small></div>
         <div class="pm-act"><span class="qty" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Menos">−</button><output>1</output><button type="button" data-q="1" aria-label="Más">+</button></span><a class="pm-btn pm-pay" data-links="G5fRiL 9fwm3O Yw2VdD xqEbx9 8nBinI" href="https://checkout.wompi.co/l/G5fRiL" target="_blank" rel="noopener" data-track="eosmde_gen_wompi">Pagar con Wompi</a></div>
         <p class="pm-msg" role="status"></p>
+      </li>
+      <li class="pm-taquilla reveal">
+        <b>¿No alcanzaste General?</b> Hoy en la <strong>taquilla de Xero Club</strong> hay boletas generales a <strong>$60.000</strong>, hasta agotar. VIP y Backstage todavía se pueden comprar aquí en línea.
       </li>
       <li class="pm-row reveal" data-key="VIP" style="--c:#A45BFF">
         <span class="pm-n">04</span>
@@ -406,7 +412,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </ol>
     <div class="pm-note reveal">
       <p>Todas las boletas son <strong>a pie</strong> · General: <strong>$15K de consumo</strong> · VIP y Backstage: <strong>$20K de consumo + shot de bienvenida</strong>.</p>
-      <p class="mono">Preventas agotadas · General (1 a 5), VIP y Backstage (1 a 4) en línea con Wompi · el QR llega a tu correo · dudas al WhatsApp 316 108 8178</p>
+      <p class="mono">General sold out en línea · en taquilla $60.000 · VIP y Backstage (1 a 4) en línea con Wompi · el QR llega a tu correo · dudas al WhatsApp 316 108 8178</p>
     </div>
   </div>
 </section>
@@ -416,7 +422,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="wrap">
     <div class="row reveal"><span class="mono">Cuándo</span><div class="row-val">Sábado 12 de diciembre</div><span></span></div>
     <div class="row reveal"><span class="mono">Dónde</span><div class="row-val">Xero Club<small>Cl. 25 #43G-29, Medellín</small></div><a class="link" href="https://www.google.com/maps/search/?api=1&query=Xero%20Club%2C%20Cl.%2025%20%2343G-29%2C%20Medell%C3%ADn" target="_blank" rel="noopener" data-track="eosmde_maps">Cómo llegar ↗</a></div>
-    <div class="row reveal"><span class="mono">Boletas</span><div class="row-val">Desde $45.000<small>General con $15.000 en consumo · VIP y Backstage con $20.000 + shot.</small></div><a class="link" href="#boletas">Ver precios ↑</a></div>
+    <div class="row reveal"><span class="mono">Boletas</span><div class="row-val">VIP $85.000 · Backstage $95.000<small>En línea, con $20.000 en consumo + shot. General agotada en línea: en taquilla a $60.000.</small></div><a class="link" href="#boletas">Ver precios ↑</a></div>
     <div class="row reveal"><span class="mono">Edad</span><div class="row-val">+18</div><span></span></div>
     <div class="row reveal"><span class="mono">Formato</span><div class="row-val">Evento tributo<small>Los himnos del EDM de 2016. Artistas no presentes.</small></div><span></span></div>
   </div>
@@ -483,7 +489,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </details>
       <details class="q reveal">
         <summary><span>¿Cómo consigo boleta y cuánto vale?</span><b aria-hidden="true">+</b></summary>
-        <p>Preventa 1 <strong>$35.000</strong> (agotada), Preventa 2 <strong>$40.000</strong> (agotada) y General <strong>$45.000</strong>, con <strong>$15.000 en consumo</strong>: General se paga en línea con Wompi desde esta página (de 1 a 5 por compra). VIP <strong>$85.000</strong> (tarima VIP) y Backstage <strong>$95.000</strong> (junto al DJ), con <strong>$20.000 en consumo y shot de bienvenida</strong>: se pagan en línea con Wompi desde esta página, de 1 a 4 por compra. Todas son a pie y el QR llega a tu correo.</p>
+        <p>Preventa 1 <strong>$35.000</strong> (agotada), Preventa 2 <strong>$40.000</strong> (agotada) y General <strong>$45.000</strong> (sold out en línea), con <strong>$15.000 en consumo</strong>. Hoy en la taquilla de Xero Club hay General a <strong>$60.000</strong>, hasta agotar. VIP <strong>$85.000</strong> (tarima VIP) y Backstage <strong>$95.000</strong> (junto al DJ), con <strong>$20.000 en consumo y shot de bienvenida</strong>: se pagan en línea con Wompi desde esta página, de 1 a 4 por compra. Todas son a pie y el QR llega a tu correo.</p>
       </details>
   </div>
 </section>
@@ -524,14 +530,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     document.querySelectorAll('.pm-row').forEach(function (r) { rows[r.dataset.key] = r; });
     var ORDEN = ['P1', 'P2', 'GEN'], TAG_LATER = { P2: 'Siguiente', GEN: 'Al agotar preventa' };
     var SIEMPRE = { P2: true }; // se puede pagar en línea aunque Preventa 1 siga abierta
-    var POCAS = { GEN: true, BKS: true }; // últimas boletas: etiqueta "Últimas" y aviso "Quedan muy pocas"
+    var POCAS = { BKS: true }; // últimas boletas: etiqueta "Últimas" y aviso "Quedan muy pocas"
+    var SOLDOUT = { GEN: true }; // General agotada en línea (12 dic): solo en taquilla a $60.000
 
     function setTag(r, t) { r.querySelector('.pm-tag').textContent = t; }
     function etapa(actual) {
       var pos = ORDEN.indexOf(actual);
       ORDEN.forEach(function (k, i) {
         var r = rows[k]; r.classList.remove('is-on', 'is-later', 'is-gone');
-        if (i < pos) { r.classList.add('is-gone'); setTag(r, 'Agotado'); }
+        if (SOLDOUT[k]) { r.classList.add('is-gone'); setTag(r, 'Sold out'); }
+        else if (i < pos) { r.classList.add('is-gone'); setTag(r, 'Agotado'); }
         else if (i === pos) { r.classList.add('is-on'); setTag(r, POCAS[k] ? 'Últimas' : 'Disponible'); }
         else if (SIEMPRE[k]) { r.classList.add('is-on'); setTag(r, 'Disponible'); }
         else { r.classList.add('is-later'); setTag(r, TAG_LATER[k]); }
@@ -568,8 +576,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         Object.keys(d.tipos).forEach(function (k) {
           var t = d.tipos[k], r = rows[k]; if (!r) return;
           var left = r.querySelector('.pm-left');
-          if (t.agotado || k === 'P1') {
-            r.classList.add('is-gone'); r.classList.remove('is-on'); setTag(r, 'Agotado'); left.textContent = '';
+          if (t.agotado || k === 'P1' || SOLDOUT[k]) {
+            r.classList.add('is-gone'); r.classList.remove('is-on'); setTag(r, SOLDOUT[k] ? 'Sold out' : 'Agotado'); left.textContent = '';
           } else if (t.disponibles != null) {
             r.dataset.left = t.disponibles;
             left.textContent = t.disponibles <= 15 ? (t.disponibles === 1 ? '¡Queda 1!' : 'Quedan ' + t.disponibles) : (POCAS[k] ? 'Quedan muy pocas' : '');
