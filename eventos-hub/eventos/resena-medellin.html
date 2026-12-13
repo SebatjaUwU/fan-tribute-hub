@@ -344,15 +344,24 @@
       return fetch(API, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); });
     }).then(function (res) {
       if (!res || !res.ok) throw new Error(res && res.status || 'error');
-      try { localStorage.setItem('resena-mde', '1'); } catch (e) {}
+      try { localStorage.setItem('resena-mde', '1'); localStorage.removeItem('resena-mde-pendiente'); } catch (e) {}
       if (typeof gtag === 'function') gtag('event', 'resena_enviada', { value: d.general });
       mostrarListo();
     }).catch(function (e) {
-      btn.disabled = false; btn.textContent = 'Enviar y crear mi tarjeta';
-      if (dataUrl) { err.textContent = 'No pudimos enviar tu reseña (revisa tu conexión). Igual puedes descargar tu tarjeta abajo.'; mostrarListo(true); }
-      else err.textContent = 'Algo falló creando la tarjeta. Intenta de nuevo.';
+      if (!dataUrl) { btn.disabled = false; btn.textContent = 'Enviar y crear mi tarjeta'; err.textContent = 'Algo falló creando la tarjeta. Intenta de nuevo.'; return; }
+      // Si el servidor todavía no recibe reseñas o no hay señal: la persona igual se lleva su tarjeta,
+      // y la reseña (sin la foto) queda guardada en este celular para reenviarse en la próxima visita.
+      try { localStorage.setItem('resena-mde-pendiente', JSON.stringify(Object.assign({ action: 'resena' }, d))); } catch (x) {}
+      mostrarListo();
     });
   });
+
+  // Reseña que no alcanzó a llegar en una visita anterior: se reintenta sin molestar.
+  try {
+    var pend = localStorage.getItem('resena-mde-pendiente');
+    if (pend) fetch(API, { method: 'POST', body: pend }).then(function (r) { return r.json(); })
+      .then(function (r) { if (r && r.ok) localStorage.removeItem('resena-mde-pendiente'); }).catch(function () {});
+  } catch (e) {}
 
   function mostrarListo(sinEnviar) {
     document.getElementById('preview').src = dataUrl;
