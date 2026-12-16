@@ -80,7 +80,7 @@ const TIPOS = {
 const COLOR_TIPO = { TRB: '#FF9A3C', P1: '#FF5FBE', P2: '#A06BFF', GEN: '#3C8CFF', VIP: '#FFC84B', BKS: '#5AF05A' };
 
 // Links de pago de Wompi de la página. mesas = cuántas mesas (VIP/BKS) o cuántas
-// boletas de pista (Preventa 2) se pagan en ese link.
+// boletas de pista (Preventa 2 o General) se pagan en ese link.
 const LINKS_WOMPI = {
   '6vp9tQ': { key: 'VIP', mesas: 1 },
   bXM1pp:   { key: 'BKS', mesas: 1 },
@@ -88,7 +88,12 @@ const LINKS_WOMPI = {
   '1UxQEr': { key: 'P2', mesas: 2 },
   UitSiw:   { key: 'P2', mesas: 3 },
   SHuXt1:   { key: 'P2', mesas: 4 },
-  '6DwMBf': { key: 'P2', mesas: 5 }
+  '6DwMBf': { key: 'P2', mesas: 5 },
+  '77R1Gy': { key: 'GEN', mesas: 1 },
+  ojBpD8:   { key: 'GEN', mesas: 2 },
+  jqFf6h:   { key: 'GEN', mesas: 3 },
+  Xiv3O0:   { key: 'GEN', mesas: 4 },
+  h27Hcx:   { key: 'GEN', mesas: 5 }
 };
 
 // Fondos de las boletas (1080 x 1920). Se prueba la página y, si aún no está
