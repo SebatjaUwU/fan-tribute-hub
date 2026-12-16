@@ -150,8 +150,13 @@ function prepararHojaVentas() {
  * les pone número y código con las iniciales y manda el correo. Si el mismo
  * comprador tiene varias filas del mismo tipo, le llega un solo correo con
  * todas sus boletas.
+ *
+ * Desde el celular (la app de Sheets no muestra el menú Boletería): llena la fila
+ * y escribe LISTO en Estado. El lector de Wompi, que corre cada 5 minutos, llama
+ * esta función con soloListos y manda esas filas solas.
  */
-function enviarQRPendientes() {
+function enviarQRPendientes(opts) {
+  const soloListos = !!(opts && opts.soloListos);
   const sh = hoja_();
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
@@ -166,10 +171,13 @@ function enviarQRPendientes() {
     for (let i = 1; i < data.length; i++) {
       const f = data[i];
       if (f[4] || (!f[2] && !f[7] && !f[8])) continue;          // ya tiene código o fila vacía
+      if (soloListos && String(f[11]).trim().toUpperCase() !== 'LISTO') continue;   // a medio llenar: todavía no
       const key = keyDeTipo_(f[2]);
       const nombre = limpiar_(f[7], 80), email = limpiar_(f[8], 120).toLowerCase();
       if (!key || !nombre || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-        errores.push('Fila ' + (i + 1) + ': revisa ' + (!key ? 'el tipo de entrada' : !nombre ? 'el nombre' : 'el correo'));
+        const falta = !key ? 'el tipo de entrada' : !nombre ? 'el nombre' : 'el correo';
+        errores.push('Fila ' + (i + 1) + ': revisa ' + falta);
+        if (soloListos) sh.getRange(i + 1, 12).setValue('REVISAR ' + falta);   // no se reintenta cada 5 min
         continue;
       }
       const g = key + '|' + email + '|' + nombre.toLowerCase();
@@ -210,6 +218,14 @@ function enviarQRPendientes() {
   const msg = (enviados ? '✅ ' + enviados + (enviados === 1 ? ' boleta enviada' : ' boletas enviadas') + '. ' : 'No había ventas nuevas para enviar. ') +
     (fallidos ? '⚠️ ' + fallidos + ' no salieron (usa "Reenviar correos que fallaron"). ' : '') +
     (errores.length ? '\n\nFilas sin enviar:\n' + errores.join('\n') : '');
+  if (soloListos) {
+    if (enviados || fallidos || errores.length) {
+      avisar_('Ventas manuales Last Summer: ' + enviados + ' enviadas',
+        orden.map(function (g) { const x = grupos[g]; return x.nombre + ' (' + x.email + '): ' + x.ids.join(', '); }).join('\n') +
+        '\n\n' + msg + (errores.length ? '\n\nCorrige la fila y vuelve a escribir LISTO en Estado.' : ''));
+    }
+    return msg;
+  }
   try { SpreadsheetApp.getUi().alert('Boletería Last Summer', msg, SpreadsheetApp.getUi().ButtonSet.OK); } catch (e) { Logger.log(msg); }
   return msg;
 }
@@ -312,6 +328,8 @@ function revisarCorreosWompi() {
     });
     hilo.addLabel(!esNuestro ? otro : (problema ? revisar : ok));
   });
+  // Ventas por WhatsApp llenadas desde el celular con Estado = LISTO
+  try { enviarQRPendientes({ soloListos: true }); } catch (err) { Logger.log('Ventas manuales: ' + err); }
 }
 
 /** Guarda en la hoja las boletas de una mesa pagada con Wompi y manda el correo. No duplica pagos. */
@@ -629,6 +647,7 @@ function doPost(e) {
   let b;
   try { b = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, status: 'peticion_invalida' }); }
   if (b.action === 'scan') return json_(escanear_(b));
+  if (b.action === 'bono') return json_(bono_(b));
   return json_({ ok: false, status: 'accion_desconocida' });
 }
 

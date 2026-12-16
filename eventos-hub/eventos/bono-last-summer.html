@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07060B">
+<title>Bono de consumo · Last Summer 2016 | Fan Tribute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{ --black:#07060B; --ink:#0E0C15; --cream:#F3EBDD; --cream-dim:#A9A2B6; --orange:#FF9A1F; --green:#3FD68A; --red:#FF4F5E; --rule:rgba(243,235,221,.18); }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ min-height:100vh; background:var(--black); color:var(--cream); font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color:transparent; }
+  main{ max-width:460px; margin:0 auto; padding:28px 20px 40px; }
+  .mono{ font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:.2em; text-transform:uppercase; color:var(--orange); }
+  h1{ font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:44px; line-height:.95; margin-top:6px; }
+  .card{ margin-top:22px; padding:22px 20px; border:1px solid var(--rule); border-radius:18px; background:var(--ink); }
+  .nombre{ font-size:19px; font-weight:700; }
+  .cod{ margin-top:4px; font-family:ui-monospace, Menlo, monospace; font-size:13px; color:var(--cream-dim); }
+  .saldo-l{ margin-top:20px; font-size:13px; color:var(--cream-dim); text-transform:uppercase; letter-spacing:.12em; }
+  .saldo{ font-family:'Bebas Neue',sans-serif; font-size:76px; line-height:1; color:var(--green); }
+  .saldo.cero{ color:var(--red); }
+  .de{ font-size:14px; color:var(--cream-dim); }
+  .bar{ height:8px; border-radius:8px; background:#221d2e; margin-top:12px; overflow:hidden; }
+  .bar i{ display:block; height:100%; background:var(--green); transition:width .4s; }
+  label{ display:block; margin-top:22px; font-size:14px; font-weight:700; }
+  .rap{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .rap button{ flex:1 1 30%; padding:12px 6px; border-radius:12px; border:1px solid var(--rule); background:#17131f; color:var(--cream); font-size:16px; font-weight:700; }
+  .rap button[aria-pressed="true"]{ border-color:var(--orange); background:rgba(255,154,31,.15); }
+  input{ width:100%; margin-top:8px; padding:14px; border-radius:12px; border:1px solid var(--rule); background:#17131f; color:var(--cream); font-size:22px; font-weight:700; }
+  input:focus{ outline:none; border-color:var(--orange); }
+  .btn{ display:block; width:100%; margin-top:20px; padding:16px; border:0; border-radius:14px; background:var(--orange); color:#1a0f00; font-size:18px; font-weight:800; }
+  .btn[disabled]{ opacity:.45; }
+  .msg{ margin-top:16px; padding:14px 16px; border-radius:12px; font-size:16px; line-height:1.45; }
+  .msg.ok{ background:rgba(63,214,138,.14); border:1px solid var(--green); }
+  .msg.err{ background:rgba(255,79,94,.14); border:1px solid var(--red); }
+  .movs{ margin-top:18px; font-size:13px; color:var(--cream-dim); white-space:pre-line; line-height:1.6; }
+  .hidden{ display:none !important; }
+  .nota{ margin-top:22px; font-size:13px; color:var(--cream-dim); line-height:1.5; }
+  .flash{ position:fixed; inset:0; pointer-events:none; opacity:0; transition:opacity .5s; }
+  .flash.on{ opacity:.35; transition:none; }
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+<main>
+  <div class="mono">Last Summer 2016 · Bar</div>
+  <h1>Bono de consumo</h1>
+
+  <div class="card" id="carga"><p class="de">Cargando el bono…</p></div>
+
+  <div class="card hidden" id="bono">
+    <div class="nombre" id="nombre"></div>
+    <div class="cod" id="cod"></div>
+    <div class="saldo-l">Saldo disponible</div>
+    <div class="saldo" id="saldo"></div>
+    <div class="de" id="de"></div>
+    <div class="bar"><i id="barra"></i></div>
+
+    <div id="staff">
+      <label>¿Cuánto se consumió?</label>
+      <div class="rap" id="rap"></div>
+      <input type="number" inputmode="numeric" id="monto" placeholder="Otro valor, ej. 12000" min="1">
+      <label for="pin">PIN del staff</label>
+      <input type="password" inputmode="numeric" id="pin" placeholder="····" maxlength="12" autocomplete="off">
+      <button class="btn" id="usar" disabled>Descontar</button>
+    </div>
+    <div class="msg hidden" id="msg"></div>
+    <div class="movs" id="movs"></div>
+  </div>
+
+  <p class="nota">Solo el personal del bar descuenta con su PIN. Si eres el cliente, aquí puedes ver cuánto saldo te queda.</p>
+</main>
+<script>
+(function () {
+  var APPS_SCRIPT_URL = 'PEGAR_URL_DE_LA_APP_WEB';
+  var PIN_KEY = 'ft_staff_pin_ls';
+  var $ = function (id) { return document.getElementById(id); };
+  var plata = function (n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var codigo = (new URLSearchParams(location.search).get('c') || '').trim().toUpperCase();
+  var estado = null, elegido = 0;
+
+  try { $('pin').value = localStorage.getItem(PIN_KEY) || ''; } catch (e) {}
+
+  function api(p) {
+    p.action = 'bono'; p.codigo = codigo;
+    return fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(p) }).then(function (r) { return r.json(); });
+  }
+  function msg(t, ok) { var m = $('msg'); m.innerHTML = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+  function flash(color) { var f = $('flash'); f.style.background = color; f.classList.add('on'); setTimeout(function () { f.classList.remove('on'); }, 60);
+    try { navigator.vibrate && navigator.vibrate(color === '#3FD68A' ? 80 : [60, 60, 60]); } catch (e) {} }
+  function pintar(r) {
+    estado = r;
+    $('carga').classList.add('hidden'); $('bono').classList.remove('hidden');
+    $('nombre').textContent = r.nombre; $('cod').textContent = codigo;
+    $('saldo').textContent = plata(r.saldo); $('saldo').classList.toggle('cero', r.saldo <= 0);
+    $('de').textContent = 'de ' + plata(r.valor) + ' del bono';
+    $('barra').style.width = Math.max(0, Math.min(100, r.saldo / r.valor * 100)) + '%';
+    $('movs').textContent = r.movimientos ? 'Consumos:\n' + r.movimientos : '';
+    var rap = $('rap'); rap.innerHTML = '';
+    [5000, 10000, 15000, 20000].concat(r.saldo > 0 ? [r.saldo] : []).forEach(function (v, i, a) {
+      if (v > r.saldo || (i < a.length - 1 && v === r.saldo)) return;
+      var b = document.createElement('button'); b.type = 'button';
+      b.textContent = v === r.saldo ? 'Todo ' + plata(v) : plata(v);
+      b.setAttribute('aria-pressed', 'false');
+      b.onclick = function () { elegido = v; $('monto').value = ''; marcar(b); revisar(); };
+      rap.appendChild(b);
+    });
+    $('staff').classList.toggle('hidden', r.saldo <= 0);
+    if (r.saldo <= 0) msg('Este bono ya se usó completo.', false);
+    elegido = 0; $('monto').value = ''; revisar();
+  }
+  function marcar(btn) { document.querySelectorAll('#rap button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
+  function monto() { return +$('monto').value > 0 ? Math.round(+$('monto').value) : elegido; }
+  function revisar() {
+    var m = monto();
+    $('usar').disabled = !(m > 0 && estado && m <= estado.saldo && $('pin').value);
+    $('usar').textContent = m > 0 ? 'Descontar ' + plata(m) : 'Descontar';
+  }
+  $('monto').addEventListener('input', function () { if ($('monto').value) { elegido = 0; marcar(null); } revisar(); });
+  $('pin').addEventListener('input', revisar);
+
+  $('usar').addEventListener('click', function () {
+    var m = monto(); if (!(m > 0)) return;
+    $('usar').disabled = true; $('usar').textContent = 'Descontando…';
+    api({ op: 'usar', monto: m, pin: $('pin').value }).then(function (r) {
+      if (r.ok && r.status === 'descontado') {
+        try { localStorage.setItem(PIN_KEY, $('pin').value); } catch (e) {}
+        pintar(r);
+        msg('<strong>Listo: se descontaron ' + plata(r.monto) + '.</strong><br>Le quedan ' + plata(r.saldo) + '.', true);
+        flash('#3FD68A');
+      } else {
+        var t = { pin_invalido: 'PIN incorrecto.', saldo_insuficiente: 'No alcanza: solo le quedan ' + plata(r.saldo || 0) + '.',
+          pin_sin_configurar: 'Falta configurar el PIN del staff.', no_encontrado: 'Este bono no existe.' }[r.status] || 'No se pudo descontar (' + r.status + ').';
+        msg(t, false); flash('#FF4F5E'); revisar();
+      }
+    }).catch(function () { msg('Sin conexión. Revisa el internet y vuelve a intentar: no se descontó nada.', false); revisar(); });
+  });
+
+  if (!/^LS-BONO-[A-Z0-9]{8}$/.test(codigo)) { $('carga').innerHTML = '<p class="de">Este link no tiene un código de bono válido. Escanea el QR del correo otra vez.</p>'; return; }
+  api({ op: 'ver' }).then(function (r) {
+    if (r.ok) pintar(r);
+    else $('carga').innerHTML = '<p class="de">' + (r.status === 'no_encontrado' ? 'Este bono no existe.' : 'No se pudo cargar el bono (' + r.status + ').') + '</p>';
+  }).catch(function () { $('carga').innerHTML = '<p class="de">Sin conexión. Recarga la página.</p>'; });
+})();
+</script>
+</body>
+</html>
