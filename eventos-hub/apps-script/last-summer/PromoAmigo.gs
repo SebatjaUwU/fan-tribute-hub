@@ -77,7 +77,7 @@ function correoPromoAmigo_(email, nombre) {
     '<p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:13px;letter-spacing:3px;color:#FF9A3C;font-weight:bold;">SOLO PARA QUIENES YA TIENEN BOLETA</p>' +
     '<p style="margin:0 0 10px;font-family:\'Bebas Neue\',Arial,sans-serif;font-size:36px;line-height:1.05;">' + (primer ? esc_(primer).toUpperCase() + ', ' : '') + 'TRAE A TU PARCHE</p>' +
     '<p style="margin:0 0 4px;font-family:\'Bebas Neue\',Arial,sans-serif;font-size:64px;line-height:1;color:#FF7A6B;">$30.000</p>' +
-    '<p style="margin:0 0 16px;font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#C3B8D9;">por cada amigo que invites, con <strong style="color:#FDF4E8;">$20.000 de consumo incluido</strong>. En taquilla la entrada cuesta más.</p>' +
+    '<p style="margin:0 0 16px;font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#C3B8D9;">por cada amigo que invites, con <strong style="color:#FDF4E8;">$20.000 de consumo incluido</strong>.</p>' +
     '<p style="margin:0 0 10px;font-family:Arial,sans-serif;font-size:14px;color:#FDF4E8;font-weight:bold;">¿Cuántos amigos vas a llevar?</p>' +
     '<table role="presentation" width="100%" style="border-collapse:collapse;"><tr>' + boton(1) + boton(2) + boton(3) + '</tr></table>' +
     '<table role="presentation" width="68%" style="border-collapse:collapse;margin:0 auto;"><tr>' + boton(4) + boton(5) + '</tr></table>' +
