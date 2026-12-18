@@ -74,10 +74,11 @@ const TIPOS = {
   P2:  { tipo: 'Preventa 2', precio: 40000,  consumo: 20000, extra: '' },
   GEN: { tipo: 'General',    precio: 45000,  consumo: 20000, extra: '' },
   VIP: { tipo: 'Mesa VIP',       precio: 350000, consumo: 0, extra: INCLUYE_MESA, mesa: true },
-  BKS: { tipo: 'Mesa Backstage', precio: 400000, consumo: 0, extra: INCLUYE_MESA, mesa: true }
+  BKS: { tipo: 'Mesa Backstage', precio: 400000, consumo: 0, extra: INCLUYE_MESA, mesa: true },
+  AMG: { tipo: 'Amigo',      precio: 30000,  consumo: 20000, extra: 'promo trae a un amigo' }
 };
 // Color de cada localidad en el correo (como en el flyer de precios).
-const COLOR_TIPO = { TRB: '#FF9A3C', P1: '#FF5FBE', P2: '#A06BFF', GEN: '#3C8CFF', VIP: '#FFC84B', BKS: '#5AF05A' };
+const COLOR_TIPO = { TRB: '#FF9A3C', P1: '#FF5FBE', P2: '#A06BFF', GEN: '#3C8CFF', VIP: '#FFC84B', BKS: '#5AF05A', AMG: '#FF7A6B' };
 
 // Links de pago de Wompi de la página. mesas = cuántas mesas (VIP/BKS) o cuántas
 // boletas de pista (Preventa 2 o General) se pagan en ese link.
@@ -95,6 +96,12 @@ const LINKS_WOMPI = {
   Xiv3O0:   { key: 'GEN', mesas: 4 },
   h27Hcx:   { key: 'GEN', mesas: 5 }
 };
+// Promo "trae a un amigo" ($30.000 cada uno, solo para quien ya compró). Los links están en PromoAmigo.gs.
+function infoLink_(id) {
+  if (LINKS_WOMPI[id]) return LINKS_WOMPI[id];
+  if (typeof LINKS_AMIGO !== 'undefined') for (const n in LINKS_AMIGO) if (LINKS_AMIGO[n] && LINKS_AMIGO[n] === id) return { key: 'AMG', mesas: Number(n) };
+  return null;
+}
 
 // Fondos de las boletas (1080 x 1920). Se prueba la página y, si aún no está
 // publicada, GitHub.
@@ -303,9 +310,9 @@ function revisarCorreosWompi() {
     let esNuestro = false, problema = false;
     hilo.getMessages().forEach(function (msg) {
       const p = leerCorreoWompi_(msg);
-      if (!p || !LINKS_WOMPI[p.linkId]) return;
+      if (!p || !infoLink_(p.linkId)) return;
       esNuestro = true;
-      const info = LINKS_WOMPI[p.linkId], t = TIPOS[info.key];
+      const info = infoLink_(p.linkId), t = TIPOS[info.key];
       try {
         if (!p.email) {
           problema = true;

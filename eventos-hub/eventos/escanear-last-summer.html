@@ -171,8 +171,8 @@
     var counterEl = document.getElementById('counter');
     var tipoEl = document.getElementById('resultTipo');
     var flashEl = document.getElementById('flash');
-    var COLOR = { TRB: '#FF9A3C', P1: '#FF5FBE', P2: '#A06BFF', GEN: '#3C8CFF', VIP: '#FFC84B', BKS: '#5AF05A' };
-    var ZONA = { TRB: 'PISTA', P1: 'PISTA', P2: 'PISTA', GEN: 'PISTA', VIP: 'VIP', BKS: 'BACKSTAGE' };
+    var COLOR = { TRB: '#FF9A3C', P1: '#FF5FBE', P2: '#A06BFF', GEN: '#3C8CFF', VIP: '#FFC84B', BKS: '#5AF05A', AMG: '#FF7A6B' };
+    var ZONA = { TRB: 'PISTA', P1: 'PISTA', P2: 'PISTA', GEN: 'PISTA', VIP: 'VIP', BKS: 'BACKSTAGE', AMG: 'PISTA' };
     var audio = null;
 
     // Sonido corto (agudo = entra, grave = no entra) y vibración, para la discoteca.
@@ -291,7 +291,7 @@
       } else if (data.status === 'valido') {
         scanCount++;
         counterEl.textContent = scanCount + ' escaneados en este celular';
-        setBanner('ok', '✓ Puede entrar', (data.nombre || '') + ' · ' + (data.tipo || '') + ' #' + (data.numero || ''), data.ticketId + ' · revisa que el nombre coincida con la cédula');
+        setBanner('ok', '✓ Puede entrar', (data.nombre || '') + ' · ' + (data.tipo || '') + ' #' + (data.numero || ''), data.ticketId + (data.key === 'AMG' ? ' · amigo invitado: el nombre es el de quien lo invitó' : ' · revisa que el nombre coincida con la cédula'));
         mostrarTipo(data.key);
         kind = 'ok';
       }
