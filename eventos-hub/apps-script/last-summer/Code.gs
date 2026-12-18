@@ -330,6 +330,7 @@ function revisarCorreosWompi() {
   });
   // Ventas por WhatsApp llenadas desde el celular con Estado = LISTO
   try { enviarQRPendientes({ soloListos: true }); } catch (err) { Logger.log('Ventas manuales: ' + err); }
+  try { crearBonosPendientes(); } catch (err) { Logger.log('Bonos: ' + err); }
 }
 
 /** Guarda en la hoja las boletas de una mesa pagada con Wompi y manda el correo. No duplica pagos. */

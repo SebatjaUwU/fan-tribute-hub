@@ -54,13 +54,13 @@
   <div class="card hidden" id="bono">
     <div class="nombre" id="nombre"></div>
     <div class="cod" id="cod"></div>
-    <div class="saldo-l">Saldo disponible</div>
+    <div class="saldo-l" id="saldoL">Saldo disponible</div>
     <div class="saldo" id="saldo"></div>
     <div class="de" id="de"></div>
     <div class="bar"><i id="barra"></i></div>
 
     <div id="staff">
-      <label>¿Cuánto se consumió?</label>
+      <label id="pregunta">¿Cuánto se consumió?</label>
       <div class="rap" id="rap"></div>
       <input type="number" inputmode="numeric" id="monto" placeholder="Otro valor, ej. 12000" min="1">
       <label for="pin">PIN del staff</label>
@@ -78,7 +78,9 @@
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyErcoP-ky5OcPXemgVV2itK2tqd_0MNL47oRvSlnpz0wcuq840a_h_iobA2v80L6DP2w/exec';
   var PIN_KEY = 'ft_staff_pin_ls';
   var $ = function (id) { return document.getElementById(id); };
-  var plata = function (n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var pesos = function (n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var beb = false;
+  var plata = function (n) { return beb ? n + (n === 1 ? ' bebida' : ' bebidas') : pesos(n); };
   var codigo = (new URLSearchParams(location.search).get('c') || '').trim().toUpperCase();
   var estado = null, elegido = 0;
 
@@ -92,15 +94,19 @@
   function flash(color) { var f = $('flash'); f.style.background = color; f.classList.add('on'); setTimeout(function () { f.classList.remove('on'); }, 60);
     try { navigator.vibrate && navigator.vibrate(color === '#3FD68A' ? 80 : [60, 60, 60]); } catch (e) {} }
   function pintar(r) {
-    estado = r;
+    estado = r; beb = r.tipo === 'BEBIDAS';
+    document.querySelector('h1').textContent = beb ? 'Combo de bebidas' : 'Bono de consumo';
+    $('saldoL').textContent = beb ? 'Bebidas disponibles' : 'Saldo disponible';
+    $('pregunta').textContent = beb ? '¿Cuántas bebidas se entregaron?' : '¿Cuánto se consumió?';
+    $('monto').placeholder = beb ? 'Otra cantidad' : 'Otro valor, ej. 12000';
     $('carga').classList.add('hidden'); $('bono').classList.remove('hidden');
     $('nombre').textContent = r.nombre; $('cod').textContent = codigo;
-    $('saldo').textContent = plata(r.saldo); $('saldo').classList.toggle('cero', r.saldo <= 0);
-    $('de').textContent = 'de ' + plata(r.valor) + ' del bono';
+    $('saldo').textContent = beb ? r.saldo : plata(r.saldo); $('saldo').classList.toggle('cero', r.saldo <= 0);
+    $('de').textContent = beb ? (r.saldo === 1 ? 'bebida' : 'bebidas') + ' de ' + r.valor + ' del combo' : 'de ' + plata(r.valor) + ' del bono';
     $('barra').style.width = Math.max(0, Math.min(100, r.saldo / r.valor * 100)) + '%';
     $('movs').textContent = r.movimientos ? 'Consumos:\n' + r.movimientos : '';
     var rap = $('rap'); rap.innerHTML = '';
-    [5000, 10000, 15000, 20000].concat(r.saldo > 0 ? [r.saldo] : []).forEach(function (v, i, a) {
+    (beb ? [1, 2, 3] : [5000, 10000, 15000, 20000]).concat(r.saldo > 0 ? [r.saldo] : []).forEach(function (v, i, a) {
       if (v > r.saldo || (i < a.length - 1 && v === r.saldo)) return;
       var b = document.createElement('button'); b.type = 'button';
       b.textContent = v === r.saldo ? 'Todo ' + plata(v) : plata(v);
@@ -109,7 +115,7 @@
       rap.appendChild(b);
     });
     $('staff').classList.toggle('hidden', r.saldo <= 0);
-    if (r.saldo <= 0) msg('Este bono ya se usó completo.', false);
+    if (r.saldo <= 0) msg(beb ? 'Ya se entregaron todas las bebidas del combo.' : 'Este bono ya se usó completo.', false);
     elegido = 0; $('monto').value = ''; revisar();
   }
   function marcar(btn) { document.querySelectorAll('#rap button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
@@ -117,7 +123,8 @@
   function revisar() {
     var m = monto();
     $('usar').disabled = !(m > 0 && estado && m <= estado.saldo && $('pin').value);
-    $('usar').textContent = m > 0 ? 'Descontar ' + plata(m) : 'Descontar';
+    var verbo = beb ? 'Entregar' : 'Descontar';
+    $('usar').textContent = m > 0 ? verbo + ' ' + plata(m) : verbo;
   }
   $('monto').addEventListener('input', function () { if ($('monto').value) { elegido = 0; marcar(null); } revisar(); });
   $('pin').addEventListener('input', revisar);
@@ -129,7 +136,7 @@
       if (r.ok && r.status === 'descontado') {
         try { localStorage.setItem(PIN_KEY, $('pin').value); } catch (e) {}
         pintar(r);
-        msg('<strong>Listo: se descontaron ' + plata(r.monto) + '.</strong><br>Le quedan ' + plata(r.saldo) + '.', true);
+        msg('<strong>Listo: ' + (beb ? 'se entregaron ' : 'se descontaron ') + plata(r.monto) + '.</strong><br>Le quedan ' + plata(r.saldo) + '.', true);
         flash('#3FD68A');
       } else {
         var t = { pin_invalido: 'PIN incorrecto.', saldo_insuficiente: 'No alcanza: solo le quedan ' + plata(r.saldo || 0) + '.',
