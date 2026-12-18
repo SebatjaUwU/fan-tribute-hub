@@ -649,26 +649,78 @@ function doPost(e) {
   try { b = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, status: 'peticion_invalida' }); }
   if (b.action === 'scan') return json_(escanear_(b));
   if (b.action === 'bono') return json_(bono_(b));
+  if (b.action === 'buscar') return json_(buscarEntrada_(b));
   return json_({ ok: false, status: 'accion_desconocida' });
 }
 
 function escanear_(b) {
+  const error = pinInvalido_(b.pin);
+  if (error) return error;
+  // El QR trae solo el código; si algún lector lo lee como link, se queda con lo que va después de "c=".
+  let id = String(b.ticketId || '').trim();
+  const m = id.match(/[?&]c=([^&]+)/); if (m) id = decodeURIComponent(m[1]);
+  id = id.toUpperCase();
+  if (!id) return { ok: false, status: 'sin_codigo' };
+  // Bloqueo: si dos porteros escanean el mismo QR a la vez, solo uno ve "válida".
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return { ok: false, status: 'ocupado' };
+  try {
+    const sh = hoja_();
+    const data = sh.getDataRange().getValues();
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][4]).toUpperCase() !== id) continue;
+      const base = { ok: true, ticketId: id, tipo: data[i][2], key: keyDeTipo_(data[i][2]), numero: data[i][3], nombre: data[i][7] };
+      if (String(data[i][11]).toUpperCase() === 'ANULADA') return Object.assign(base, { status: 'anulada' });
+      if (data[i][13] === true) {
+        return Object.assign(base, aforo_(data), { status: 'ya_escaneado', fechaEscaneo: data[i][14] ? new Date(data[i][14]).toISOString() : '' });
+      }
+      sh.getRange(i + 1, 14, 1, 2).setValues([[true, new Date()]]);
+      data[i][13] = true;
+      return Object.assign(base, aforo_(data), { status: 'valido' });
+    }
+    return { ok: true, status: 'no_encontrado', ticketId: id };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Cuántos han entrado y cuántas boletas válidas hay (sin anuladas). */
+function aforo_(data) {
+  let dentro = 0, total = 0;
+  for (let i = 1; i < data.length; i++) {
+    if (!data[i][4] || String(data[i][11]).toUpperCase() === 'ANULADA') continue;
+    total++;
+    if (data[i][13] === true) dentro++;
+  }
+  return { dentro: dentro, total: total };
+}
+
+/** Para quien llega sin el QR: busca por nombre, correo, teléfono o código (hasta 8 resultados). */
+function buscarEntrada_(b) {
+  const error = pinInvalido_(b.pin);
+  if (error) return error;
+  const norm = function (v) { return String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); };
+  const q = norm(b.q);
+  if (q.length < 3) return { ok: true, status: 'muy_corto', resultados: [] };
+  const palabras = q.split(/\s+/);
+  const data = hoja_().getDataRange().getValues();
+  const res = [];
+  for (let i = 1; i < data.length && res.length < 8; i++) {
+    if (!data[i][4]) continue;
+    const texto = norm([data[i][4], data[i][7], data[i][8], data[i][9]].join(' '));
+    if (!palabras.every(function (w) { return texto.indexOf(w) >= 0; })) continue;
+    res.push({
+      ticketId: String(data[i][4]), nombre: data[i][7], tipo: data[i][2], key: keyDeTipo_(data[i][2]),
+      anulada: String(data[i][11]).toUpperCase() === 'ANULADA', escaneado: data[i][13] === true
+    });
+  }
+  return { ok: true, status: 'ok', resultados: res };
+}
+
+function pinInvalido_(pin) {
   const real = PropertiesService.getScriptProperties().getProperty('STAFF_PIN');
   if (!real) return { ok: false, status: 'pin_sin_configurar' };
-  if (String(b.pin || '') !== real) return { ok: false, status: 'pin_invalido' };
-  const id = String(b.ticketId || '').trim().toUpperCase();
-  if (!id) return { ok: false, status: 'sin_codigo' };
-  const sh = hoja_();
-  const data = sh.getDataRange().getValues();
-  for (let i = 1; i < data.length; i++) {
-    if (String(data[i][4]).toUpperCase() !== id) continue;
-    const base = { ok: true, ticketId: id, tipo: data[i][2], numero: data[i][3], nombre: data[i][7] };
-    if (String(data[i][11]).toUpperCase() === 'ANULADA') return Object.assign(base, { status: 'anulada' });
-    if (data[i][13] === true) return Object.assign(base, { status: 'ya_escaneado', fechaEscaneo: data[i][14] ? new Date(data[i][14]).toISOString() : '' });
-    sh.getRange(i + 1, 14, 1, 2).setValues([[true, new Date()]]);
-    return Object.assign(base, { status: 'valido' });
-  }
-  return { ok: true, status: 'no_encontrado', ticketId: id };
+  return String(pin || '') === real ? null : { ok: false, status: 'pin_invalido' };
 }
 
 // ---------------------------------------------------------------- utilidades
