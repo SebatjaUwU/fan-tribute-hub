@@ -31,6 +31,11 @@ function crearBonoGabriel() {
   crearBono_('Gabriel Cardenas', 'gabrielcaroc@gmail.com', 40000);
 }
 
+/** Bono de $135.000 para Catalina Buitrago (devolución de 3 boletas General). Ya se creó el 18/12: no hace falta volver a ejecutarla. */
+function crearBonoCatalina() {
+  crearBono_('Catalina Buitrago', 'katalinabuitrago19@gmail.com', 135000);
+}
+
 /** Crea un bono, lo guarda en la hoja y le manda el QR por correo. tipo: 'PESOS' (default) o 'BEBIDAS'. */
 function crearBono_(nombre, email, valor, tipo) {
   tipo = tipoBono_(tipo);
