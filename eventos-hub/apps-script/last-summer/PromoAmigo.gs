@@ -1,27 +1,19 @@
 /**
  * PROMO "TRAE A UN AMIGO" · Last Summer 2016
  * Quien ya compró boleta puede invitar amigos a $30.000 cada uno (incluye $20.000 de consumo),
- * solo el viernes 18 y el sábado 19 de diciembre.
+ * solo el viernes 18 y el sábado 19 de diciembre. La compra se hace por WhatsApp.
  *
- * 1. Pega aquí abajo los códigos de los 5 links de Wompi (lo que va después de checkout.wompi.co/l/).
- * 2. Ejecuta enviarPromoAmigo UNA vez: manda el correo a los compradores que alcance la cuota
- *    de hoy y deja programado que siga solo cada hora hasta terminar (se apaga el 19 a medianoche).
- * Los pagos de estos links los procesa el lector de Wompi como boletas "Amigo" (código LS-XXX-AMG-0001).
+ * - Ejecuta enviarPromoAmigo UNA vez: manda el correo a los compradores que alcance la cuota
+ *   de hoy y deja programado que siga solo cada hora hasta terminar (se apaga el 19 a medianoche).
+ * - Cuando un amigo pague por WhatsApp, regístralo como venta manual en la hoja con
+ *   Tipo de entrada = Amigo y Estado = LISTO: le llega su QR (código LS-XXX-AMG-0001).
  */
-const LINKS_AMIGO = {
-  1: '',   // $30.000  · 1 amigo
-  2: '',   // $60.000  · 2 amigos
-  3: '',   // $90.000  · 3 amigos
-  4: '',   // $120.000 · 4 amigos
-  5: ''    // $150.000 · 5 amigos
-};
+const WHATSAPP_AMIGO = '573161088178';
 const PROMO_AMIGO_HASTA = new Date('2026-12-20T05:00:00Z');   // sáb 19 dic, 11:59 p. m. en Bogotá
 const PROMO_AMIGO_HOJA = 'Promo amigo enviados';
 const PROMO_AMIGO_RESERVA = 25;                                 // correos que se guardan para las boletas que se vendan
 
 function enviarPromoAmigo() {
-  const faltan = Object.keys(LINKS_AMIGO).filter(function (n) { return !LINKS_AMIGO[n]; });
-  if (faltan.length) throw new Error('Faltan los links de Wompi para: ' + faltan.join(', ') + ' amigo(s). Pégalos en LINKS_AMIGO.');
   if (new Date() > PROMO_AMIGO_HASTA) { quitarDisparadorAmigo_(); Logger.log('La promo ya terminó.'); return; }
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -60,12 +52,7 @@ function enviarPromoAmigo() {
 
 function correoPromoAmigo_(email, nombre) {
   const primer = (nombre.split(/\s+/)[0] || '').toLowerCase().replace(/^./, function (c) { return c.toUpperCase(); });
-  const link = function (n) { return 'https://checkout.wompi.co/l/' + LINKS_AMIGO[n]; };
-  const boton = function (n) {
-    return '<td style="padding:4px;"><a href="' + link(n) + '" style="display:block;padding:12px 6px;border-radius:10px;background:' + (n === 1 ? '#FF7A6B' : '#241640') +
-      ';color:#FDF4E8;text-decoration:none;text-align:center;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;">' + n + (n === 1 ? ' amigo' : ' amigos') +
-      '<br><span style="font-weight:normal;font-size:12px;">$' + formato_(30000 * n) + '</span></a></td>';
-  };
+  const wa = 'https://wa.me/' + WHATSAPP_AMIGO + '?text=' + encodeURIComponent('Hola! Ya tengo boleta para Last Summer y quiero invitar amigos a $30.000. Mi correo es ' + email);
   const html =
     '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>' +
     '<body style="margin:0;padding:0;background:#0B0618;"><div style="background:#0B0618;padding:30px 12px;color:#FDF4E8;">' +
@@ -78,16 +65,13 @@ function correoPromoAmigo_(email, nombre) {
     '<p style="margin:0 0 10px;font-family:\'Bebas Neue\',Arial,sans-serif;font-size:36px;line-height:1.05;">' + (primer ? esc_(primer).toUpperCase() + ', ' : '') + 'TRAE A TU PARCHE</p>' +
     '<p style="margin:0 0 4px;font-family:\'Bebas Neue\',Arial,sans-serif;font-size:64px;line-height:1;color:#FF7A6B;">$30.000</p>' +
     '<p style="margin:0 0 16px;font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#C3B8D9;">por cada amigo que invites, con <strong style="color:#FDF4E8;">$20.000 de consumo incluido</strong>.</p>' +
-    '<p style="margin:0 0 10px;font-family:Arial,sans-serif;font-size:14px;color:#FDF4E8;font-weight:bold;">¿Cuántos amigos vas a llevar?</p>' +
-    '<table role="presentation" width="100%" style="border-collapse:collapse;"><tr>' + boton(1) + boton(2) + boton(3) + '</tr></table>' +
-    '<table role="presentation" width="68%" style="border-collapse:collapse;margin:0 auto;"><tr>' + boton(4) + boton(5) + '</tr></table>' +
-    '<p style="margin:16px 0 0;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#C3B8D9;">Pagas con Wompi y en unos minutos te llegan a este correo los QR de tus amigos para que se los reenvíes. <strong style="color:#FDF4E8;">Solo hoy y mañana.</strong></p>' +
+    '<a href="' + wa + '" style="display:inline-block;margin:4px 0 0;padding:15px 26px;border-radius:12px;background:#25D366;color:#0B0618;text-decoration:none;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">Invitar por WhatsApp</a>' +
+    '<p style="margin:16px 0 0;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#C3B8D9;">Escríbenos cuántos amigos van y sus nombres. Apenas pagues te mandamos sus QR. <strong style="color:#FDF4E8;">Solo hoy y mañana.</strong></p>' +
     '</td></tr>' +
     '<tr><td style="text-align:center;padding:20px 8px 0;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;color:#7C7590;">Te escribimos porque compraste boleta para Last Summer 2016. Si no quieres más correos, responde BAJA.<br>Fan Tribute · WhatsApp 316 108 8178 · Evento tributo, +18, artistas no presentes.</td></tr>' +
     '</table></div></body></html>';
   const texto = 'Hola ' + (primer || '') + ', como ya tienes boleta para Last Summer 2016, puedes invitar amigos a $30.000 cada uno (incluye $20.000 de consumo), solo hoy y mañana.\n\n' +
-    [1, 2, 3, 4, 5].map(function (n) { return n + (n === 1 ? ' amigo' : ' amigos') + ' ($' + formato_(30000 * n) + '): ' + link(n); }).join('\n') +
-    '\n\nLos QR de tus amigos te llegan a este correo para que se los reenvíes.';
+    'Escríbenos por WhatsApp: ' + wa + '\n\nApenas pagues te mandamos los QR de tus amigos.';
   GmailApp.sendEmail(email, 'Trae a un amigo a Last Summer por $30.000 · solo hoy y mañana', texto, { htmlBody: html, name: 'Fan Tribute', replyTo: AVISO_EMAIL });
 }
 
