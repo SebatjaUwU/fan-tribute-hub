@@ -238,6 +238,58 @@ function enviarQRPendientes(opts) {
   return msg;
 }
 
+/**
+ * Venta desde la página del staff (herramientas-qr/venta-last-summer.html): escribe las filas
+ * en LISTO y las procesa de una vez, igual que si se llenaran a mano en la hoja.
+ */
+function ventaManual_(b) {
+  const error = pinInvalido_(b.pin);
+  if (error) return error;
+  const key = String(b.tipo || '').toUpperCase(), t = TIPOS[key];
+  const cantidad = parseInt(b.cantidad, 10);
+  const nombre = limpiar_(b.nombre, 80), email = limpiar_(b.email, 120).toLowerCase();
+  if (!t) return { ok: false, status: 'tipo_invalido' };
+  if (!(cantidad >= 1 && cantidad <= 20)) return { ok: false, status: 'cantidad_invalida' };
+  if (!nombre) return { ok: false, status: 'falta_nombre' };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, status: 'email_invalido' };
+  const totalTxt = String(b.monto == null ? '' : b.monto).replace(/[^\d]/g, '');
+  const total = totalTxt === '' ? t.precio * cantidad : Number(totalTxt);
+  const porBoleta = Math.round(total / cantidad);
+
+  const sh = hoja_();
+  const filas = [];
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const inicio = filaLibre_(sh);
+    if (inicio + cantidad > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), cantidad + 10);
+    const valores = [];
+    for (let q = 0; q < cantidad; q++) {
+      valores.push([new Date(), EVENTO, t.tipo, '', '', '', limpiar_(b.referencia, 80) || 'Página staff', nombre, email, limpiar_(b.telefono, 30), porBoleta, 'LISTO']);
+      filas.push(inicio + q);
+    }
+    sh.getRange(inicio, 1, cantidad, 12).setValues(valores);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+
+  enviarQRPendientes({ soloListos: true });
+
+  // Lee lo que quedó: códigos (incluye las 6 boletas de cada mesa) y si salió el correo.
+  const data = sh.getDataRange().getValues();
+  const txs = {};
+  filas.forEach(function (r) { const tx = data[r - 1] && data[r - 1][5]; if (tx) txs[tx] = true; });
+  const ids = [], filasTodas = [];
+  let enviado = true;
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][5] && txs[data[i][5]] && data[i][4]) { ids.push(String(data[i][4])); filasTodas.push(i + 1); if (data[i][12] !== true) enviado = false; }
+  }
+  if (!ids.length) return { ok: false, status: 'no_se_proceso', detalle: String(data[filas[0] - 1] && data[filas[0] - 1][11] || '') };
+  if (b.ingresado) filasTodas.forEach(function (r) { sh.getRange(r, 14, 1, 2).setValues([[true, new Date()]]); });
+  return { ok: true, status: 'registrada', ticketIds: ids, enviado: enviado, total: total, aforo: aforo_(sh.getDataRange().getValues()) };
+}
+
 /** Reenvía las boletas con "Email enviado" sin marcar. */
 function reenviarCorreosPendientes() {
   const sh = hoja_();
@@ -660,6 +712,7 @@ function doPost(e) {
   if (b.action === 'scan') return json_(escanear_(b));
   if (b.action === 'bono') return json_(bono_(b));
   if (b.action === 'buscar') return json_(buscarEntrada_(b));
+  if (b.action === 'manual') return json_(ventaManual_(b));
   return json_({ ok: false, status: 'accion_desconocida' });
 }
 
