@@ -75,10 +75,11 @@ const TIPOS = {
   GEN: { tipo: 'General',    precio: 45000,  consumo: 20000, extra: '' },
   VIP: { tipo: 'Mesa VIP',       precio: 350000, consumo: 0, extra: INCLUYE_MESA, mesa: true },
   BKS: { tipo: 'Mesa Backstage', precio: 400000, consumo: 0, extra: INCLUYE_MESA, mesa: true },
-  AMG: { tipo: 'Amigo',      precio: 30000,  consumo: 20000, extra: 'promo trae a un amigo' }
+  AMG: { tipo: 'Amigo',      precio: 30000,  consumo: 20000, extra: 'promo trae a un amigo' },
+  CRT: { tipo: 'Cortesía',   precio: 0,      consumo: 0,     extra: 'entrada de cortesía a pista, sin consumo de bar' }
 };
 // Color de cada localidad en el correo (como en el flyer de precios).
-const COLOR_TIPO = { TRB: '#FF9A3C', P1: '#FF5FBE', P2: '#A06BFF', GEN: '#3C8CFF', VIP: '#FFC84B', BKS: '#5AF05A', AMG: '#FF7A6B' };
+const COLOR_TIPO = { TRB: '#FF9A3C', P1: '#FF5FBE', P2: '#A06BFF', GEN: '#3C8CFF', VIP: '#FFC84B', BKS: '#5AF05A', AMG: '#FF7A6B', CRT: '#C9C2D6' };
 
 // Links de pago de Wompi de la página. mesas = cuántas mesas (VIP/BKS) o cuántas
 // boletas de pista (Preventa 2 o General) se pagan en ese link.
@@ -435,8 +436,10 @@ function codigoBoleta_(key, numero, nombre, email) {
 }
 
 function keyDeTipo_(nombre) {
-  const s = String(nombre || '').trim().toLowerCase();
-  for (const k in TIPOS) if (TIPOS[k].tipo.toLowerCase() === s) return k;
+  const sin = function (v) { return String(v || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  const s = sin(nombre);
+  for (const k in TIPOS) if (sin(TIPOS[k].tipo) === s) return k;
+  if (s === 'cortesias' || s === 'invitado') return 'CRT';
   return null;
 }
 

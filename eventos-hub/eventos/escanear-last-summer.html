@@ -99,6 +99,10 @@
   /* Tipo de boleta grande, para mandar a la persona a su zona */
   #resultTipo{ display:none; margin-top:6px; padding:6px 16px 5px; border-radius:999px; font-family:'Unbounded',sans-serif; font-weight:900; font-size:20px; letter-spacing:.06em; color:#07060B; }
   #resultTipo.show{ display:inline-block; }
+  #cortar{ display:none; margin-top:10px; padding:12px 14px; border-radius:14px; background:#FF9A1F; color:#07060B; font-weight:900; font-size:22px; line-height:1.15; text-align:center; animation:latir .8s ease-in-out infinite alternate; }
+  #cortar small{ display:block; margin-top:4px; font-size:14px; font-weight:700; }
+  #cortar.show{ display:block; }
+  @keyframes latir{ from{ transform:scale(1); } to{ transform:scale(1.04); } }
   #resultBanner{ min-height:120px; }
   #resultStatus{ font-size:20px; }
   #resultDetail{ font-size:17px; font-weight:600; }
@@ -141,6 +145,7 @@
     <div id="resultStatus">Apunta la cámara al QR de la entrada</div>
     <div id="resultDetail"></div>
     <div id="resultTipo"></div>
+    <div id="cortar">✂️ CORTA EL CONSUMO DE LA MANILLA<small>Entrada de cortesía: no incluye consumo de bar</small></div>
     <div id="resultSub"></div>
   </div>
   <div id="counter">0 escaneados en este celular</div>
@@ -171,8 +176,8 @@
     var counterEl = document.getElementById('counter');
     var tipoEl = document.getElementById('resultTipo');
     var flashEl = document.getElementById('flash');
-    var COLOR = { TRB: '#FF9A3C', P1: '#FF5FBE', P2: '#A06BFF', GEN: '#3C8CFF', VIP: '#FFC84B', BKS: '#5AF05A', AMG: '#FF7A6B' };
-    var ZONA = { TRB: 'PISTA', P1: 'PISTA', P2: 'PISTA', GEN: 'PISTA', VIP: 'VIP', BKS: 'BACKSTAGE', AMG: 'PISTA' };
+    var COLOR = { TRB: '#FF9A3C', P1: '#FF5FBE', P2: '#A06BFF', GEN: '#3C8CFF', VIP: '#FFC84B', BKS: '#5AF05A', AMG: '#FF7A6B', CRT: '#C9C2D6' };
+    var ZONA = { TRB: 'PISTA', P1: 'PISTA', P2: 'PISTA', GEN: 'PISTA', VIP: 'VIP', BKS: 'BACKSTAGE', AMG: 'PISTA', CRT: 'PISTA · CORTESÍA' };
     var audio = null;
 
     // Sonido corto (agudo = entra, grave = no entra) y vibración, para la discoteca.
@@ -193,6 +198,7 @@
     }
 
     function mostrarTipo(key) {
+      document.getElementById('cortar').classList.toggle('show', key === 'CRT');
       if (!key) { tipoEl.className = ''; return; }
       tipoEl.textContent = ZONA[key] || key;
       tipoEl.style.background = COLOR[key] || '#F7F1E4';
