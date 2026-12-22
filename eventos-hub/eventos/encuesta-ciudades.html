@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>¿A qué ciudad llevamos Back to EDM 2016? | Fan Tribute</title>
+<title>¿Y si llevamos el concepto de End of Summer a tu ciudad? | Fan Tribute</title>
 <meta name="description" content="Vota por la próxima ciudad de Back to EDM 2016: Medellín, Cartagena, Cali, Villavicencio o la tuya.">
-<meta property="og:title" content="¿A qué ciudad llevamos Back to EDM 2016?">
+<meta property="og:title" content="¿Y si llevamos el concepto de End of Summer a tu ciudad?">
 <meta property="og:description" content="Fiesta tributo al EDM del 2016. Vota por tu ciudad.">
 <meta property="og:image" content="https://fan-tributecolombia.netlify.app/edc-preparty/ASSETS/encuesta-ciudades-og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -73,7 +73,7 @@
 
   .wordmark{ width:min(330px,80vw); }
   .hero .tributo{ margin-top:14px; font-size:24px; line-height:1; color:var(--cyan); opacity:1; }
-  .hero h1{ margin-top:18px; }
+  .hero h1{ margin:18px auto 0; max-width:480px; font-size:clamp(36px,10vw,54px); line-height:1; text-wrap:balance; }
   .ciudades{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
   .ciudades input[type=radio]{ position:absolute; opacity:0; }
   .ciudades label{ display:flex; align-items:center; min-height:76px; padding:14px 10px 11px 12px; border:1.5px solid var(--rule); cursor:pointer; font-family:'Bebas Neue',sans-serif; font-size:clamp(20px,6.8vw,30px); line-height:1; letter-spacing:.03em; touch-action:manipulation; transition:border-color .15s, background .15s; }
@@ -97,8 +97,8 @@
   </div>
   <img class="wordmark" src="../../edc-preparty/ASSETS/back-to-edm-2016-wordmark.webp" alt="Back to EDM 2016" width="1000" height="527">
   <p class="tributo bebas">Fiesta tributo al EDM del 2016</p>
-  <h1 class="bebas">¿A qué ciudad vamos?</h1>
-  <p>Queremos llevar la fiesta a más ciudades. Vota por la tuya.</p>
+  <h1 class="bebas">¿Y si llevamos el concepto de End of Summer a tu ciudad?</h1>
+  <p>Vota por la tuya en menos de un minuto.</p>
 </header>
 
 <main>
@@ -185,7 +185,7 @@
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
         $('elegida').textContent = c;
-        $('compartir').href = 'https://wa.me/?text=' + encodeURIComponent('Voté para que Back to EDM 2016 llegue a ' + c + '. Vota tú también: ' + location.href.split(/[?#]/)[0]);
+        $('compartir').href = 'https://wa.me/?text=' + encodeURIComponent('¿Y si llevan el concepto de End of Summer a tu ciudad? Yo voté por ' + c + '. Vota tú también: ' + location.href.split(/[?#]/)[0]);
         $('form').classList.add('oculto'); $('listo').classList.add('on');
         $('listo').scrollIntoView({ behavior: 'smooth', block: 'center' });
       })
