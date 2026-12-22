@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>¿Y si llevamos el concepto de End of Summer a tu ciudad? | Fan Tribute</title>
+<title>¿Y si llevamos el concepto de Back to EDM 2016 a tu ciudad? | Fan Tribute</title>
 <meta name="description" content="Vota por la próxima ciudad de Back to EDM 2016: Medellín, Cartagena, Cali, Villavicencio o la tuya.">
-<meta property="og:title" content="¿Y si llevamos el concepto de End of Summer a tu ciudad?">
+<meta property="og:title" content="¿Y si llevamos el concepto de Back to EDM 2016 a tu ciudad?">
 <meta property="og:description" content="Fiesta tributo al EDM del 2016. Vota por tu ciudad.">
 <meta property="og:image" content="https://fan-tributecolombia.netlify.app/edc-preparty/ASSETS/encuesta-ciudades-og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -97,7 +97,7 @@
   </div>
   <img class="wordmark" src="../../edc-preparty/ASSETS/back-to-edm-2016-wordmark.webp" alt="Back to EDM 2016" width="1000" height="527">
   <p class="tributo bebas">Fiesta tributo al EDM del 2016</p>
-  <h1 class="bebas">¿Y si llevamos el concepto de End of Summer a tu ciudad?</h1>
+  <h1 class="bebas">¿Y si llevamos el concepto de Back to EDM 2016 a tu ciudad?</h1>
   <p>Vota por la tuya en menos de un minuto.</p>
 </header>
 
@@ -185,7 +185,7 @@
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
         $('elegida').textContent = c;
-        $('compartir').href = 'https://wa.me/?text=' + encodeURIComponent('¿Y si llevan el concepto de End of Summer a tu ciudad? Yo voté por ' + c + '. Vota tú también: ' + location.href.split(/[?#]/)[0]);
+        $('compartir').href = 'https://wa.me/?text=' + encodeURIComponent('¿Y si llevan el concepto de Back to EDM 2016 a tu ciudad? Yo voté por ' + c + '. Vota tú también: ' + location.href.split(/[?#]/)[0]);
         $('form').classList.add('oculto'); $('listo').classList.add('on');
         $('listo').scrollIntoView({ behavior: 'smooth', block: 'center' });
       })
