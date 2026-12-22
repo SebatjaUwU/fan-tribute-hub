@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>¿A qué ciudad llevamos End of Summer 2016? | Fan Tribute</title>
-<meta name="description" content="Vota por la próxima ciudad de End of Summer 2016: Medellín, Cartagena, Cali, Villavicencio o la tuya.">
-<meta property="og:title" content="¿A qué ciudad llevamos End of Summer 2016?">
-<meta property="og:description" content="Vota por tu ciudad. Toma menos de un minuto.">
+<title>¿A qué ciudad llevamos End of Summer? | Fan Tribute</title>
+<meta name="description" content="Vota por la próxima ciudad de End of Summer: Medellín, Cartagena, Cali, Villavicencio o la tuya.">
+<meta property="og:title" content="¿A qué ciudad llevamos End of Summer?">
+<meta property="og:description" content="Fiesta tributo al EDM del 2016. Vota por tu ciudad.">
 <meta property="og:image" content="https://fan-tributecolombia.netlify.app/edc-preparty/ASSETS/encuesta-ciudades-og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="../../ASSETS/fan-tribute-icon.png">
@@ -71,9 +71,11 @@
   footer a{ color:var(--cream); }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
 
+  .hero .tributo{ margin-top:14px; font-size:24px; line-height:1; color:var(--cyan); opacity:1; }
+  .hero h1{ margin-top:18px; }
   .ciudades{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
   .ciudades input[type=radio]{ position:absolute; opacity:0; }
-  .ciudades label{ display:flex; align-items:center; min-height:76px; padding:14px 14px 11px; border:1.5px solid var(--rule); cursor:pointer; font-family:'Bebas Neue',sans-serif; font-size:clamp(24px,7vw,30px); line-height:1; letter-spacing:.03em; touch-action:manipulation; transition:border-color .15s, background .15s; }
+  .ciudades label{ display:flex; align-items:center; min-height:76px; padding:14px 10px 11px 12px; border:1.5px solid var(--rule); cursor:pointer; font-family:'Bebas Neue',sans-serif; font-size:clamp(20px,6.8vw,30px); line-height:1; letter-spacing:.03em; touch-action:manipulation; transition:border-color .15s, background .15s; }
   .ciudades label.ancha{ grid-column:1 / -1; min-height:60px; }
   .ciudades input:checked + label{ border-color:var(--cyan); background:linear-gradient(110deg, rgba(139,61,255,.55), rgba(35,70,255,.45) 55%, rgba(25,227,255,.35)); }
   .ciudades input:focus-visible + label{ outline:2px solid var(--cyan); outline-offset:2px; }
@@ -92,7 +94,8 @@
     <a href="../../" class="mono">← Inicio</a>
     <a href="../../"><img src="../../edc-preparty/ASSETS/fan-tribute-logo-transparent.webp" alt="Fan Tribute" width="60" height="22"></a>
   </div>
-  <img class="wordmark" src="../../edc-preparty/ASSETS/eos-medellin-wordmark.webp" alt="End of Summer 2016" width="529" height="398">
+  <img class="wordmark" src="../../edc-preparty/ASSETS/eos-wordmark-sin-ano.webp" alt="End of Summer" width="517" height="279">
+  <p class="tributo bebas">Fiesta tributo al EDM del 2016</p>
   <h1 class="bebas">¿A qué ciudad vamos?</h1>
   <p>Queremos llevar End of Summer a más ciudades. Vota por la tuya.</p>
 </header>
@@ -137,7 +140,7 @@
 
 <script>
 (function () {
-  var API = 'PEGAR_URL_ENCUESTA';   // /exec del Apps Script de la hoja de la encuesta
+  var API = 'https://script.google.com/macros/s/AKfycbxH4VWmJ4D81isit4it91QC_bpc4aNainLzLi0Cpg7C7fzSDeR4jkBMvny-xKgsuCEpRQ/exec';   // /exec del Apps Script de la hoja de la encuesta
   var $ = function (id) { return document.getElementById(id); };
   var CIUDADES = ['Medellín', 'Cartagena', 'Cali', 'Villavicencio', 'Otra ciudad'];
   function radios(cont, name, items) {
@@ -181,7 +184,7 @@
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
         $('elegida').textContent = c;
-        $('compartir').href = 'https://wa.me/?text=' + encodeURIComponent('Voté para que End of Summer 2016 llegue a ' + c + '. Vota tú también: ' + location.href.split(/[?#]/)[0]);
+        $('compartir').href = 'https://wa.me/?text=' + encodeURIComponent('Voté para que End of Summer, la fiesta tributo al EDM del 2016, llegue a ' + c + '. Vota tú también: ' + location.href.split(/[?#]/)[0]);
         $('form').classList.add('oculto'); $('listo').classList.add('on');
         $('listo').scrollIntoView({ behavior: 'smooth', block: 'center' });
       })
