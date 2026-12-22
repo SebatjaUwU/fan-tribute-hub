@@ -1,5 +1,5 @@
 /**
- * ENCUESTA "¿A QUÉ CIUDAD LLEVAMOS BACK TO EDM 2016?" · Fan Tribute
+ * ENCUESTA "¿A QUÉ CIUDAD LLEVAMOS END OF SUMMER?" · Fan Tribute
  * Va en una hoja NUEVA de Google Sheets (Extensiones → Apps Script → pegar todo → Guardar).
  *
  * 1. Ejecuta "preparar" una vez y acepta los permisos: crea las pestañas Votos y Resumen.
