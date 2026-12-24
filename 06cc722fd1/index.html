@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regalos para Angie</title>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Covered+By+Your+Grace&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--rojo:#d8341f;--rosa:#d4145a;--tinta:#3a0f12;--papel:#fffdf8;--sombra:#8f1a10;
+--satin:#d3a640,#f3dc8d 14%,#fff2bf 28%,#edcf73 46%,#f7e6a4 66%,#e6c25f 84%,#c4943a}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:url(papel.webp),radial-gradient(120% 70% at 25% 0,#ea553c,#d8341f 45%,#b82313);background-attachment:scroll,fixed;color:var(--tinta);font:400 18px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.cinta{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.08}
+.mano{font-family:'Covered By Your Grace','Segoe Print',cursive;color:var(--rosa);font-size:30px;line-height:1.12}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.todo{max-width:1240px;margin:auto;padding:0 20px 80px;display:grid;gap:44px}
+/* etiqueta */
+.et{position:relative;padding-top:120px;max-width:430px;width:100%;margin:auto;transform-origin:50% 0;animation:cuelga 5s ease-in-out infinite alternate}
+@keyframes cuelga{from{transform:rotate(-1.7deg)}to{transform:rotate(1deg)}}
+.et::before{content:"";position:absolute;top:-20px;left:calc(50% - 21px);width:42px;height:196px;background:linear-gradient(90deg,var(--satin));z-index:2;clip-path:polygon(0 0,100% 0,82% 96%,18% 96%);}
+.carton{filter:drop-shadow(9px 11px 0 rgba(110,16,8,.45))}
+.carton>div{background:linear-gradient(160deg,#fff,#fbf5ea);clip-path:polygon(20% 0,80% 0,100% 82px,100% 100%,0 100%,0 82px);padding:104px 30px 30px}
+.ojal{position:absolute;top:142px;left:calc(50% - 27px);width:54px;height:54px;border-radius:50%;border:10px solid #b98a35;border-color:#dcb55c #a87827 #8d611c #c99c45;background:#b82313;box-shadow:0 2px 4px rgba(60,20,0,.4),inset 0 2px 5px rgba(60,0,0,.6)}
+h1{font-size:44px}
+.et .mano{margin:12px 0 14px}
+.cinta{display:block;position:relative;font-size:23px;padding:15px 42px 15px 22px;text-align:left;background:linear-gradient(180deg,var(--satin));clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%);transition:transform .2s}
+button.cinta:hover{transform:translateX(5px)}
+.et .cinta{width:calc(100% + 18px);margin:-6px 0 0 -9px;z-index:3}
+#tv{margin-top:18px}#tv iframe{display:block;width:100%;aspect-ratio:16/9;border:7px solid var(--papel);background:#000}
+#tv a{display:inline-block;padding:10px 0;color:#fff;font-weight:700}
+/* regalos */
+.gr{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 22px;align-content:start}
+.g{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;transform:rotate(var(--rot,0deg));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.g.gde,.g.ult{grid-column:span 2}.g.ult{aspect-ratio:2}
+.g:hover{transform:rotate(0) translateY(-6px)}
+.pq{position:absolute;inset:0;border-radius:3px;overflow:hidden;box-shadow:10px 13px 0 -1px rgba(110,16,8,.5)}
+.pq::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.3),transparent 38%,rgba(90,0,20,.2));box-shadow:inset 2px 2px 0 rgba(255,255,255,.5),inset -4px -4px 6px rgba(90,0,20,.28)}
+.p0{background:repeating-linear-gradient(45deg,#fff8f2 0 9%,#ee6fa9 9% 18%,#d92e7d 18% 25%,#de3522 25% 35%)}
+.p1{background:repeating-linear-gradient(90deg,#dd3a27 0 28px,#fff8f2 28px 52px)}
+.p2{background:repeating-linear-gradient(90deg,rgba(217,30,95,.62) 0 17px,transparent 17px 34px),repeating-linear-gradient(0deg,rgba(221,58,39,.62) 0 17px,transparent 17px 34px),#fff8f2}
+.p3{background:radial-gradient(circle,#dd3a27 0 7px,transparent 7.6px) 0 0/40px 40px,radial-gradient(circle,#dd3a27 0 7px,transparent 7.6px) 20px 20px/40px 40px,#fff8f2}
+.p4{background:repeating-linear-gradient(-45deg,#d92e7d 0 20px,#fbb6d1 20px 32px,#d92e7d 32px 52px,#fff8f2 52px 58px)}
+.p5{background:radial-gradient(circle,#fff8f2 0 5px,transparent 5.6px) 0 0/36px 36px,radial-gradient(circle,#ffd0e0 0 8px,transparent 8.6px) 18px 18px/36px 36px,#d4145a}
+.v,.h{position:absolute;filter:drop-shadow(2px 3px 2px rgba(90,10,0,.35))}
+.v{top:0;bottom:0;left:calc(var(--bx) - var(--an)/2);width:var(--an);background:linear-gradient(90deg,var(--satin))}
+.h{left:0;right:0;top:calc(var(--by) - var(--an)/2);height:var(--an);background:linear-gradient(180deg,var(--satin))}
+.mo{position:absolute;left:var(--bx);top:var(--by);width:var(--mw);aspect-ratio:1;translate:-50% -50%;overflow:visible;filter:drop-shadow(4px 6px 3px rgba(90,10,0,.38))}
+.g{--an:13%;--bx:50%;--by:50%;--mw:78%}
+.g .h{--by2:0;height:auto;aspect-ratio:7.7;top:var(--by);translate:0 -50%}.g.ult .h{aspect-ratio:15.4}.g.ult{--mw:44%;--an:6.5%}
+.nt{position:absolute;left:-4px;bottom:12px;background:var(--papel);padding:3px 13px 5px;font-size:25px;transform:rotate(-3deg);box-shadow:3px 4px 0 rgba(110,16,8,.4)}
+.g.ya .mo,.g.ya .v,.g.ya .h{display:none}
+.cont{grid-column:1/-1;color:#fff;font-size:30px;text-align:center}
+@media(min-width:900px){.todo{grid-template-columns:380px 1fr;gap:64px;align-items:start}.lado{position:sticky;top:0}.gr{grid-template-columns:repeat(3,1fr);padding-top:64px}.g.gde{grid-row:span 2}.g.ult{grid-column:auto;aspect-ratio:1;--mw:78%;--an:13%}.g.ult .h{aspect-ratio:7.7}.g.anc{grid-column:span 2;aspect-ratio:auto;height:100%;--mw:38%;--an:6.4%}.g.anc .h{aspect-ratio:16}}
+/* caja abierta */
+dialog{border:0;background:none;padding:0;margin:auto;max-width:none;max-height:none;width:100%;height:100dvh;overflow:hidden auto;color:inherit}
+dialog::backdrop{background:rgba(110,14,6,.86)}
+.esc{min-height:100%;display:grid;place-items:center;padding:34px 20px 40px;perspective:1300px}
+.caja{position:relative;width:min(100%,400px);padding:13px;box-shadow:14px 18px 0 rgba(70,6,0,.45);animation:llega .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes llega{from{transform:scale(.45) rotate(-12deg);opacity:0}}
+.den{background:var(--papel);box-shadow:inset 0 0 0 1px rgba(90,0,20,.15),inset 7px 7px 12px rgba(70,10,20,.3)}
+.seda{padding:26px 24px 34px;background:conic-gradient(from 20deg at 30% 20%,#fff,#e9e4e6 12%,#fbf9fa 22%,#e2dcdf 34%,#fff 46%,#ece7e9 60%,#fdfcfc 72%,#e4dee1 86%,#fff);box-shadow:inset 7px 7px 14px rgba(70,10,20,.3)}
+.foto{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff;border:9px solid #fff;box-shadow:0 7px 16px rgba(60,10,20,.35);transform:rotate(-1.6deg)}
+.falta{display:grid;place-content:center;text-align:center;background:#fbe3ea;padding:20px}
+.den .cinta{margin:-20px -26px 0;transform:rotate(-1.2deg)}
+.txt{padding:22px 24px 26px}.txt .mano{margin:0 0 20px}.txt h2{font-size:29px;margin-bottom:10px}
+.bt{background:var(--rosa);color:#fff;font-weight:700;padding:13px 22px;min-height:48px}.bt:hover{background:#a90c45}
+.den :focus-visible{outline-color:var(--tinta)}
+.tapa{position:absolute;inset:-5px;z-index:4;pointer-events:none;transform-origin:50% 0;--an:54px;--bx:50%;--by:42%;--mw:86%;animation:tapa 1s 1.35s cubic-bezier(.5,0,.7,.4) forwards}
+.tapa .h{height:var(--an)}
+@keyframes tapa{0%{transform:none}22%{transform:translate3d(0,-14px,60px) rotateX(9deg)}99%{opacity:1}100%{transform:translate3d(60%,-135%,320px) rotateX(38deg) rotate(38deg);opacity:0}}
+.tapa .v{animation:sv .5s 1s ease-in forwards}.tapa .h{animation:sh .5s .9s ease-in forwards}
+@keyframes sv{to{transform:translateY(130%)}}@keyframes sh{to{transform:translateX(130%)}}
+.tapa .pq{box-shadow:none}
+.tapa .mo{animation:suelta .75s .55s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes suelta{25%{transform:scale(1.12) rotate(-7deg)}100%{transform:translate(-70%,190%) rotate(-120deg) scale(.7);opacity:0}}
+.pz{position:fixed;left:50%;top:42%;width:9px;height:24px;background:linear-gradient(90deg,var(--satin));pointer-events:none;opacity:0;z-index:6;animation:pz 2.1s 1.65s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes pz{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate3d(1,2,1,1000deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.tapa,.pz{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="s1" x1="0" y1="-30" x2="0" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#cf9f3d"/><stop offset=".2" stop-color="#f6e09a"/><stop offset=".36" stop-color="#fff5cd"/><stop offset=".55" stop-color="#eccb6b"/><stop offset=".76" stop-color="#f5df98"/><stop offset="1" stop-color="#bb8932"/></linearGradient>
+<linearGradient id="s2" x1="30" y1="0" x2="78" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#8e5f1b"/><stop offset=".6" stop-color="#c0903a"/><stop offset="1" stop-color="#e5c063"/></linearGradient>
+<linearGradient id="s3" x1="0" y1="0" x2="34" y2="-10" gradientUnits="userSpaceOnUse"><stop stop-color="#cb9a3b"/><stop offset=".3" stop-color="#fdf0bd"/><stop offset=".6" stop-color="#ebc969"/><stop offset="1" stop-color="#d0a144"/></linearGradient>
+<g id="lazo"><path d="M0 0C16-24 56-36 77-22C92-10 90 12 75 19C54 27 18 14 0 0Z" fill="url(#s1)"/><path d="M31-3C46-17 70-20 78-9C83 1 73 12 60 11C47 10 37 5 31-3Z" fill="url(#s2)"/><path d="M5-3C18-13 32-20 48-23M6 3C20 11 36 17 52 19" fill="none" stroke="#a87527" stroke-opacity=".5" stroke-width="1.3"/></g>
+<g id="cola"><path d="M-6 0C8 22 2 52 18 92L31 82L45 88C29 54 34 22 12-6Z" fill="url(#s3)"/><path d="M4 6C16 30 14 54 26 82" fill="none" stroke="#fff8d8" stroke-opacity=".7" stroke-width="2"/></g>
+<symbol id="mono" viewBox="-100 -100 200 200"><use href="#cola" transform="rotate(-14)"/><use href="#cola" transform="scale(-1 1) rotate(-10) scale(.9)"/><use href="#lazo" transform="rotate(-52) scale(.9)"/><use href="#lazo" transform="scale(-1 1) rotate(-56) scale(.84)"/><use href="#lazo" transform="rotate(-6) scale(1.06)"/><use href="#lazo" transform="scale(-1 1) rotate(4) scale(1.08)"/><path d="M-13-10C-6-16 8-15 13-9C17-2 15 9 10 13C2 17-9 15-13 9C-16 3-16-4-13-10Z" fill="url(#s1)"/><path d="M-7-11C-3-3-3 5-6 12M4-13C6-4 6 5 3 14" fill="none" stroke="#a87527" stroke-opacity=".55" stroke-width="1.4"/></symbol>
+</defs></svg>
+<main class="todo">
+<div class="lado"><section class="et"><div class="carton"><div><h1>Para Angie</h1><p class="mano">mi amorchita</p><p>Cada regalo guarda algo tuyo y mío. Tócalos para abrirlos, en el orden que quieras.</p></div></div><span class="ojal"></span><button class="cinta" id="son" type="button">Poner Seek Bromance</button></section><div id="tv"></div></div>
+<section class="gr" id="gr" aria-label="Regalos"></section>
+</main>
+<dialog id="d" aria-label="Regalo abierto"><div class="esc" id="esc"></div></dialog>
+<script>
+// Un regalo por línea: foto, título, texto. Agregar o quitar líneas cambia cuántos regalos hay.
+const R=[
+{foto:'a1.jpg',alto:1,titulo:'Empapados y felices',texto:'Contigo hasta mojarme es buen plan, amorchita.',alt:'Los tres mojados en el parque de diversiones'},
+{foto:'a2.jpg',titulo:'¿Alan Walker? Really?',texto:'Con camiseta de Martin Garrix y me sales con Alan Walker. Igual eras la más linda del concierto, amorchita.',alt:'Angie en el concierto, con las luces de la tarima atrás'},
+{foto:'a3.jpg',titulo:'Torta de Avicii',texto:'Yo feliz con mi torta y tú mirando para otro lado, como si no fuera contigo. Así te amo, amorchita.',alt:'Los dos abrazados en la mesa, con la torta de Avicii'},
+{foto:'a4.jpg',titulo:'Desgracia poser',texto:'Te quiero aunque no te sepas las canciones de Avicii, desgracia poser. Ahí están en la bandera, para que estudies.',alt:'Los dos dándose un beso con la bandera de Avicii'},
+{foto:'a5.jpg',titulo:'Mi lugar favorito',texto:'Así, pegadito a ti. Feliz Navidad, mi amorchita.',alt:'Los dos juntos, cara con cara'}];
+const $=i=>document.getElementById(i),giro=[-.8,1.4,-1.6,1.2,-1,.8],vistos=new Set();
+const env=n=>`<span class="pq p${n%6}"></span><span class="h"></span><span class="v"></span><svg class="mo" aria-hidden="true"><use href="#mono"/></svg>`;
+$('gr').innerHTML=R.map((r,n)=>`<button type="button" class="g ${n?'':'gde'} ${n==R.length-1&&R.length%2==0?'ult':''} ${n==R.length-1&&R.length%3==2?'anc':''}" style="--rot:${giro[n%6]}deg" data-n="${n}" aria-label="Abrir el regalo ${n+1}">${env(n)}<span class="nt mano">${n+1}</span></button>`).join('')+'<p class="cont mano" id="cont" aria-live="polite"></p>';
+const cuenta=()=>$('cont').textContent=vistos.size==R.length?'Los abriste todos. Te amo, amorchita.':`${vistos.size} de ${R.length} abiertos`;cuenta();
+function abre(n){const r=R[n],k=n+1<R.length;vistos.add(n);
+ $('esc').innerHTML=`<article class="caja p${n%6}"><div class="den"><div class="seda">${r.foto?`<img class="foto" src="${r.foto}" alt="${r.alt}" style="aspect-ratio:${r.alto||.8}">`:`<div class="foto falta"><span class="mano">Aquí va la foto ${n+1}</span></div>`}</div><p class="cinta">Regalo ${n+1}</p><div class="txt"><h2></h2><p class="mano"></p><button class="bt" type="button">${k?'Abrir el siguiente':'Volver a los regalos'}</button></div></div><div class="tapa">${env(n)}</div></article>`+Array.from({length:18},()=>`<i class="pz" style="--x:${Math.random()*360-180|0}px;--y:${Math.random()*560-300|0}px"></i>`).join('');
+ $('esc').querySelector('h2').textContent=r.titulo;$('esc').querySelector('.txt .mano').textContent=r.texto;
+ $('esc').querySelector('.bt').onclick=()=>k?abre(n+1):$('d').close();
+ if(!$('d').open)$('d').showModal();$('d').scrollTop=0;cuenta();
+ document.querySelector(`[data-n="${n}"]`).querySelector('.nt').textContent='abierto'}
+$('gr').onclick=e=>{const b=e.target.closest('.g');if(b)abre(+b.dataset.n)};
+$('esc').onclick=e=>{if(e.target===$('esc'))$('d').close()};
+$('son').onclick=()=>{$('son').hidden=true;$('son').style.display='none';
+ $('tv').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/x4F6ksfBYmo?autoplay=1&playsinline=1&rel=0" title="Seek Bromance, Tim Berg (Avicii)" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://www.youtube.com/watch?v=x4F6ksfBYmo" target="_blank" rel="noopener">Si no suena, ábrela en YouTube</a>'};
+</script>
+</body></html>
